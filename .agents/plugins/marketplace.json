@@ -1,0 +1,20 @@
+{
+  "name": "haekiistudio",
+  "interface": {
+    "displayName": "해키 스튜디오"
+  },
+  "plugins": [
+    {
+      "name": "build",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    }
+  ]
+}

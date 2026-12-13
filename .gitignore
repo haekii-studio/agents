@@ -1,0 +1,8 @@
+node_modules/
+.vscode/
+/.worktrees/
+/.gemini/
+/gemini-artifacts/
+/.claude/*
+!/.claude/settings.json
+skills-lock.json

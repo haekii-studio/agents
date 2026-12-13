@@ -1,0 +1,15 @@
+{
+  "name": "build",
+  "version": "0.1.0",
+  "description": "제품 제작 오케스트레이터(vibe) · 경량 SDLC · 이슈 관리 · 에이전트 컨텍스트 · 풀스택(FE · BE) 구현 기준 · 피드백을 담은 해키 스튜디오 개발 플러그인 (UI/디자인은 rebapui 연동)",
+  "author": {
+    "name": "haekii-studio"
+  },
+  "skills": "./skills/",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "Build",
+    "shortDescription": "제품 제작 오케스트레이터(vibe) · 경량 SDLC · 이슈 관리 · 에이전트 컨텍스트 · 풀스택(FE · BE) 구현 기준 · 피드백을 담은 해키 스튜디오 개발 플러그인 (UI/디자인은 rebapui 연동)",
+    "developerName": "haekii-studio"
+  }
+}

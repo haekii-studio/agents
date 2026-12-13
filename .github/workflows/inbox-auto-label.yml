@@ -1,0 +1,27 @@
+name: Inbox Auto Label
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    name: Apply inbox:* label from title tag
+    runs-on: ubuntu-latest
+    steps:
+      - name: Parse [inbox:*] prefix and apply label
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          set -euo pipefail
+          TAG="$(printf '%s' "$ISSUE_TITLE" | sed -nE 's/^\[(inbox:(bug|gap|design|upgrade|harvest))\].*/\1/p')"
+          if [ -n "$TAG" ]; then
+            gh issue edit "$ISSUE_NUMBER" --add-label "$TAG"
+            echo "Applied label: $TAG"
+          else
+            echo "No [inbox:*] title tag found — skipped"
+          fi

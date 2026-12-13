@@ -1,0 +1,73 @@
+{
+  "name": "haekiistudio",
+  "displayName": "해키 스튜디오",
+  "description": "해키 스튜디오(Haekii Studio)의 공개 에이전트 플러그인 · 스킬 · 평가(Eval) 마켓플레이스",
+  "owner": {
+    "name": "haekii-studio"
+  },
+  "homepage": "https://github.com/haekii-studio/agents",
+  "repository": "https://github.com/haekii-studio/agents",
+  "visibility": "public",
+  "feedbackRepo": "haekii-studio/agents",
+  "orchestrator": "vibe",
+  "plugin": {
+    "name": "build",
+    "displayName": "Build",
+    "version": "0.1.0",
+    "license": "MIT",
+    "logo": "assets/logo.png",
+    "category": "Development",
+    "description": "제품 제작 오케스트레이터(vibe) · 경량 SDLC · 이슈 관리 · 에이전트 컨텍스트 · 풀스택(FE · BE) 구현 기준 · 피드백을 담은 해키 스튜디오 개발 플러그인 (UI/디자인은 rebapui 연동)",
+    "suggestedPrompts": [
+      "vibe로 이 프로젝트에 경량 SDLC(docs/specs · docs/adr) 온보딩을 진행해 줘",
+      "vibe로 새 풀스택 기능의 명세를 정리하고 백엔드·프론트엔드·UI(rebapui)까지 구현해 줘",
+      "frontend-engineering 기준으로 새 페이지와 상태 흐름을 점검해 줘"
+    ]
+  },
+  "skills": {
+    "vibe": {
+      "category": "워크플로",
+      "role": "최상위 제품 제작 오케스트레이터 · 모든 플레이북",
+      "invocation": "conditional",
+      "enforcePurity": true
+    },
+    "lean-sdlc": {
+      "category": "워크플로",
+      "role": "Use-Case 3.0 명세 · ADR · 커밋 규약",
+      "invocation": "conditional"
+    },
+    "issue-management": {
+      "category": "워크플로",
+      "role": "이슈 트래커 어댑터 · 트리아지 5역할 · 이슈 작성과 처리 규약",
+      "invocation": "conditional"
+    },
+    "agent-context": {
+      "category": "워크플로",
+      "role": "얇은 AGENTS.md · docs/guides/ · .agents/skills/ · 모노레포 규약",
+      "invocation": "conditional"
+    },
+    "frontend-engineering": {
+      "category": "프론트엔드",
+      "role": "FSD v2.1 · 상태 · 라우팅 기준 · 용어집",
+      "invocation": "conditional",
+      "enforcePurity": true
+    },
+    "backend-engineering": {
+      "category": "백엔드",
+      "role": "모듈러 모놀리스 · 경량 CQRS 기준 · 용어집",
+      "invocation": "conditional",
+      "enforcePurity": true
+    },
+    "feedback": {
+      "category": "유틸리티",
+      "role": "지침 피드백 제보 · 규칙 수확",
+      "invocation": "explicit"
+    },
+    "skill-hotfix": {
+      "category": "유틸리티",
+      "role": "로컬 worktree 핫픽스 (비공개)",
+      "invocation": "explicit",
+      "internal": true
+    }
+  }
+}

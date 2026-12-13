@@ -1,0 +1,14 @@
+{
+  "name": "haekiistudio",
+  "description": "해키 스튜디오(Haekii Studio)의 공개 에이전트 플러그인 · 스킬 · 평가(Eval) 마켓플레이스",
+  "owner": {
+    "name": "haekii-studio"
+  },
+  "plugins": [
+    {
+      "name": "build",
+      "source": "./",
+      "description": "제품 제작 오케스트레이터(vibe) · 경량 SDLC · 이슈 관리 · 에이전트 컨텍스트 · 풀스택(FE · BE) 구현 기준 · 피드백을 담은 해키 스튜디오 개발 플러그인 (UI/디자인은 rebapui 연동)"
+    }
+  ]
+}

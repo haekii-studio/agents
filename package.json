@@ -1,0 +1,19 @@
+{
+  "name": "@haekii-studio/agents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "해키 스튜디오(Haekii Studio) 공개 에이전트 플러그인 · 스킬 · Eval 마켓플레이스 (build@haekiistudio)",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "sync": "node scripts/market/sync-manifests.mjs",
+    "sync:check": "node scripts/market/sync-manifests.mjs --check",
+    "lint": "node scripts/market/lint.mjs",
+    "lint:ci": "node scripts/market/lint.mjs --skip-cli",
+    "check-links": "node scripts/market/check-links.mjs",
+    "sync:local": "node scripts/market/sync-local.mjs --local",
+    "check": "node scripts/market/sync-manifests.mjs --check && node scripts/market/lint.mjs"
+  }
+}
