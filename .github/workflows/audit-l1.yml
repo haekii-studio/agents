@@ -1,0 +1,53 @@
+# 주간 L1 정적 감사: 마켓 린트 · 고정 커밋 링크 · 품질 점수 메타를 점검해 inbox:audit 이슈 하나로 동기화한다.
+# AI를 쓰지 않는다. 이상이 없으면 열린 이슈를 자동 종료한다.
+name: Weekly L1 Static Audit
+on:
+  schedule:
+    - cron: "30 0 * * 1" # UTC. 서울 기준 매주 월요일 09:30
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit-l1:
+    name: Static & Quality Metadata Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run L1 audit
+        run: node scripts/audit-l1.mjs --out /tmp/audit-l1.json
+
+      - name: Sync inbox:audit issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TITLE="[L1 감사] 주간 정적 · 링크 · 품질 점검 결과"
+          HAS_FINDINGS="$(jq -r '.hasFindings' /tmp/audit-l1.json)"
+          jq -r '.markdown' /tmp/audit-l1.json > /tmp/audit-l1.md
+
+          EXISTING="$(gh issue list --label "inbox:audit" --state open --json number,title --jq '[.[] | select(.title == "'"$TITLE"'")][0].number // empty')"
+
+          if [ "$HAS_FINDINGS" = "true" ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue edit "$EXISTING" --body-file /tmp/audit-l1.md
+              echo "Updated existing L1 audit issue #$EXISTING"
+            else
+              gh issue create --label "inbox:audit" --title "$TITLE" --body-file /tmp/audit-l1.md
+            fi
+          else
+            if [ -n "$EXISTING" ]; then
+              gh issue close "$EXISTING" --comment "이번 주 L1 감사에서 모든 항목이 정상으로 확인되어 자동 종료합니다."
+            else
+              echo "L1 감사 이상 없음 — 이슈 생성 생략"
+            fi
+          fi

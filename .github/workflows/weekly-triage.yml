@@ -1,0 +1,239 @@
+# 주간 인박스 묶음 PR & PR 댓글(@gemini-cli) 리뷰 반영 워크플로.
+# 신뢰된 작성자(소유자 또는 github-actions 봇)의 inbox:* 이슈만 자동 처리하며, 보호 경로(.github/) 수정 시 실패한다.
+name: Weekly Inbox Triage & PR Revision
+on:
+  schedule:
+    - cron: "0 2 * * 0" # UTC. 서울 기준 매주 일요일 11:00
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+
+concurrency:
+  group: weekly-triage-${{ github.event.issue.number || 'batch' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  weekly-batch:
+    name: Weekly Inbox Batch PR
+    if: github.event_name != 'issue_comment'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Gemini API key
+        id: check_key
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::notice::GEMINI_API_KEY 시크릿이 등록되지 않아 주간 인박스 배치를 건너뜁니다."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check_key.outputs.ready == 'true'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Collect trusted open inbox issues
+        id: inbox
+        if: steps.check_key.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # 공개 저장소 보안 가드레일: 신뢰된 소유자(dev-goraebap) 또는 github-actions 봇이 작성한 inbox:* 이슈만 처리
+          gh issue list --state open --limit 50 --json number,title,body,labels,author \
+            | jq '[.[] | select(
+                ([.labels[].name] | any(startswith("inbox:")))
+                and (.author.login == "dev-goraebap" or .author.login == "app/github-actions" or .author.login == "github-actions")
+              )]' > /tmp/inbox-issues.json
+          COUNT="$(jq 'length' /tmp/inbox-issues.json)"
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "신뢰된 열린 inbox 이슈: ${COUNT}건"
+
+      - uses: actions/setup-node@v4
+        if: steps.check_key.outputs.ready == 'true' && steps.inbox.outputs.count != '0'
+        with:
+          node-version: 22
+
+      - name: Prepare weekly branch
+        if: steps.check_key.outputs.ready == 'true' && steps.inbox.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          git config user.name "haekii-agents-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="chore/weekly-inbox-$(date +%Y%m%d)"
+          git checkout -B "$BRANCH"
+          echo "BRANCH=$BRANCH" >> "$GITHUB_ENV"
+
+      - name: Run Gemini CLI weekly triage
+        if: steps.check_key.outputs.ready == 'true' && steps.inbox.outputs.count != '0'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npx -y @google/gemini-cli@0.72.1 --yolo -p "너는 haekii-studio/agents 저장소의 주간 인박스 묶음 처리 에이전트다.
+          /tmp/inbox-issues.json에 신뢰된 열린 inbox:* 이슈 목록이 담겨 있다.
+
+          먼저 반드시 읽을 문서:
+          - AGENTS.md
+          - docs/guides/guidelines.md
+          - docs/guides/diataxis.md
+
+          절대 금지 가드레일:
+          - .github/ 파일은 절대 수정하지 않는다.
+          - git push나 gh pr create를 직접 실행하지 않는다.
+
+          이슈 유형별 처리 원칙:
+          1. inbox:design: UI·디자인 시스템 변경은 haekii-studio/rebapui 소관이다. 코드를 수정하지 말고 이슈에 rebapui 이관 안내 댓글을 남긴 뒤 gh issue edit <번호> --add-label needs-local-design --remove-label inbox:design 으로 분리한다.
+          2. inbox:bug, inbox:gap, inbox:harvest, inbox:upgrade, inbox:audit:
+             - skills/ 문서를 Diátaxis와 중립성·3계층 단방향 규칙에 맞게 수정한다.
+             - 루트에서 node scripts/market/sync-manifests.mjs && node scripts/market/lint.mjs --skip-cli 를 실행해 매니페스트와 정적 린트를 통과시킨다.
+          3. 변경 사항을 현재 브랜치에 커밋하고, 한국어 PR 요약 본문을 /tmp/weekly-pr-body.md에 저장한다(처리한 이슈 번호마다 Closes #<번호> 포함)."
+
+      - name: Enforce guardrail, verify lint, push branch, and open/update Draft PR
+        if: steps.check_key.outputs.ready == 'true' && steps.inbox.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          rm -rf .gemini gemini-artifacts
+
+          CHANGED="$(git diff --name-only origin/main...HEAD; git status --porcelain | awk '{print $2}')"
+          if echo "$CHANGED" | grep -Eq '^(\.github/|LICENSE$)'; then
+            echo "::error::보안 가드레일 위반: AI가 보호 경로(.github/ 또는 LICENSE)를 수정했습니다."
+            exit 1
+          fi
+
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "chore(inbox): 주간 인박스 피드백 및 감사 항목 반영"
+          fi
+
+          if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then
+            echo "코드/문서 변경 없음 — PR 생성 생략"
+            exit 0
+          fi
+
+          node scripts/market/sync-manifests.mjs --check
+          node scripts/market/lint.mjs --skip-cli
+
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.extraHeader="Authorization: Basic $AUTH" push --force-with-lease origin "HEAD:$BRANCH"
+
+          BODY_FILE="/tmp/weekly-pr-body.md"
+          if [ ! -s "$BODY_FILE" ]; then
+            printf '## 주간 인박스 묶음 반영\n\n`weekly-triage.yml`이 열린 `inbox:*` 이슈를 반영했습니다.\n' > "$BODY_FILE"
+          fi
+
+          EXISTING_PR="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --body-file "$BODY_FILE"
+          else
+            gh pr create --draft --base main --head "$BRANCH" \
+              --title "chore(inbox): 주간 인박스 개선 묶음 ($(date +%Y-%m-%d))" \
+              --body-file "$BODY_FILE"
+          fi
+
+  pr-comment-revision:
+    name: PR Comment Revision (Owner/Member Only)
+    if: >-
+      github.event_name == 'issue_comment'
+      && github.event.issue.pull_request
+      && (github.event.comment.author_association == 'OWNER' || github.event.comment.author_association == 'MEMBER')
+      && contains(github.event.comment.body, '@gemini-cli')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Gemini API key
+        id: check_key
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::notice::GEMINI_API_KEY 시크릿이 등록되지 않아 PR 댓글 응답을 건너뜁니다."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check_key.outputs.ready == 'true'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        if: steps.check_key.outputs.ready == 'true'
+        with:
+          node-version: 22
+
+      - name: Checkout PR branch & save review instruction
+        id: pr_info
+        if: steps.check_key.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: |
+          set -euo pipefail
+          HEAD_REF="$(gh pr view "$PR_NUMBER" --json headRefName --jq .headRefName)"
+          echo "head_ref=$HEAD_REF" >> "$GITHUB_OUTPUT"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.extraHeader="Authorization: Basic $AUTH" fetch origin "$HEAD_REF"
+          git checkout -B "$HEAD_REF" "origin/$HEAD_REF"
+          printf '%s\n' "$COMMENT_BODY" > /tmp/pr-comment.txt
+          git config user.name "haekii-agents-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Apply revision via Gemini CLI
+        if: steps.check_key.outputs.ready == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          npx -y @google/gemini-cli@0.72.1 --yolo -p "저장소 소유자/멤버가 현재 PR에 남긴 수정 지시가 /tmp/pr-comment.txt에 저장되어 있다.
+
+          절차:
+          1. /tmp/pr-comment.txt와 AGENTS.md, docs/guides/guidelines.md, docs/guides/diataxis.md를 읽는다.
+          2. 요청된 수정만 반영한다. .github/와 LICENSE 파일은 절대 수정하지 않는다.
+          3. git push는 실행하지 않는다.
+          4. skills/나 market.json을 수정했으면 루트에서 node scripts/market/sync-manifests.mjs && node scripts/market/lint.mjs --skip-cli 를 실행한다.
+          5. 현재 PR 브랜치에 커밋하고, 반영 요약을 /tmp/pr-reply.md에 한국어로 적는다."
+
+      - name: Enforce guardrail, push revision, and reply on PR
+        if: steps.check_key.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          HEAD_REF: ${{ steps.pr_info.outputs.head_ref }}
+        run: |
+          set -euo pipefail
+          rm -rf .gemini gemini-artifacts
+          CHANGED="$(git diff --name-only origin/main...HEAD; git status --porcelain | awk '{print $2}')"
+          if echo "$CHANGED" | grep -Eq '^(\.github/|LICENSE$)'; then
+            echo "::error::보안 가드레일 위반: AI가 보호 경로(.github/ 또는 LICENSE)를 수정했습니다."
+            exit 1
+          fi
+
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "fix(inbox): PR #${PR_NUMBER} 리뷰 지시 반영"
+          fi
+
+          node scripts/market/sync-manifests.mjs --check
+          node scripts/market/lint.mjs --skip-cli
+
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.extraHeader="Authorization: Basic $AUTH" push origin "HEAD:$HEAD_REF"
+
+          REPLY_FILE="/tmp/pr-reply.md"
+          if [ ! -s "$REPLY_FILE" ]; then
+            printf '요청하신 수정 사항을 반영하고 린트 검증을 통과해 푸시했습니다.\n' > "$REPLY_FILE"
+          fi
+          gh pr comment "$PR_NUMBER" --body-file "$REPLY_FILE"

@@ -17,6 +17,7 @@
 | 대상 경로 · 작업 | 먼저 읽을 문서 |
 | --- | --- |
 | `skills/` 스킬 작성 · 3계층 단방향 · `scripts/market/` 동기화·린트 | `docs/guides/guidelines.md` |
+| Diátaxis 분면 · 품질 점수(1~5) · AI 사실 검증 루브릭 | `docs/guides/diataxis.md` |
 
 ## 워크플로 (경량 SDLC)
 

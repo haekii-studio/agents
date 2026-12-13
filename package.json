@@ -14,6 +14,8 @@
     "lint:ci": "node scripts/market/lint.mjs --skip-cli",
     "check-links": "node scripts/market/check-links.mjs",
     "sync:local": "node scripts/market/sync-local.mjs --local",
+    "audit:l1": "node scripts/audit-l1.mjs",
+    "audit:quality": "node scripts/quality-audit.mjs",
     "check": "node scripts/market/sync-manifests.mjs --check && node scripts/market/lint.mjs"
   }
 }

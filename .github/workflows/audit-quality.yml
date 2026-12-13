@@ -1,0 +1,152 @@
+# 주간 AI 문서 품질 · 사실 검증 감사: 변경되었거나 90일 경과한 스킬 문서를 증분 채점하고 Draft PR을 생성한다.
+# 가드레일: docs/quality-scores.json 외 파일 수정 금지, 푸시·PR은 AI 단계가 아닌 후속 검증 단계가 수행한다.
+name: Weekly AI Quality & Fact Audit
+on:
+  schedule:
+    - cron: "0 1 * * 6" # UTC. 서울 기준 매주 토요일 10:00
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: "이번 실행에서 AI가 평가할 최대 문서 수"
+        required: false
+        default: "10"
+      target_path:
+        description: "특정 skills/ 하위 경로만 평가할 때 지정 (예: skills/vibe/)"
+        required: false
+        default: ""
+
+concurrency:
+  group: audit-quality
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  audit-quality:
+    name: AI Document Quality & Fact-Check Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Gemini API key
+        id: check_key
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::notice::GEMINI_API_KEY 시크릿이 등록되지 않아 AI 품질·사실 평가를 건너뜁니다."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check_key.outputs.ready == 'true'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        if: steps.check_key.outputs.ready == 'true'
+        with:
+          node-version: 22
+
+      - name: Collect pending documents for AI scoring
+        id: pending
+        if: steps.check_key.outputs.ready == 'true'
+        env:
+          BATCH_SIZE: ${{ inputs.batch_size || '10' }}
+          TARGET_PATH: ${{ inputs.target_path || '' }}
+        run: |
+          set -euo pipefail
+          EXTRA_ARGS="--json --pending=${BATCH_SIZE}"
+          if [ -n "$TARGET_PATH" ]; then
+            EXTRA_ARGS="${EXTRA_ARGS} --path=${TARGET_PATH}"
+          fi
+          node scripts/quality-audit.mjs $EXTRA_ARGS > /tmp/quality-pending.json
+          COUNT="$(jq '.pendingAi | length' /tmp/quality-pending.json)"
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "이번 회차 AI 평가 대상: ${COUNT}편"
+
+      - name: Prepare quality audit branch
+        if: steps.check_key.outputs.ready == 'true' && steps.pending.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          git config user.name "haekii-agents-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="chore/quality-audit-$(date +%Y%m%d)"
+          git checkout -B "$BRANCH"
+          echo "BRANCH=$BRANCH" >> "$GITHUB_ENV"
+
+      - name: Run Gemini CLI quality & fact-check audit
+        if: steps.check_key.outputs.ready == 'true' && steps.pending.outputs.count != '0'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npx -y @google/gemini-cli@0.72.1 --yolo -p "너는 haekii-studio/agents 저장소의 문서 품질 및 사실 검증 에이전트다.
+          /tmp/quality-pending.json의 pendingAi 배열에 이번 회차 평가 대상 문서 목록(path, contentPath, quadrant, contentHash)이 들어 있다.
+
+          먼저 반드시 읽을 문서:
+          - AGENTS.md
+          - docs/guides/diataxis.md (특히 4장 품질 점수 루브릭과 5장 외부 출처 원칙)
+          - docs/quality-scores.json
+
+          절대 금지 가드레일:
+          - 오직 docs/quality-scores.json만 수정한다. skills/, .github/workflows/, scripts/ 등은 절대 수정하지 않는다.
+          - git push나 gh pr create를 직접 실행하지 않는다.
+
+          평가 절차:
+          1. pendingAi의 각 문서를 읽고 기술 동작·프레임워크 API·스펙·아키텍처 개념·외부 출처 인용을 사실 검증한다.
+          2. docs/guides/diataxis.md 4장의 5항목 루브릭(factualAccuracy, clarityAndDepth, consistency, freshness, toneAndStructure, 각 0 또는 1)으로 합산 점수(1~5)를 계산한다.
+          3. factCheck(pass|warn|fail) 하드캡을 반드시 지킨다(fail 최대 2점, warn 최대 3점, pass 최대 5점).
+          4. docs/quality-scores.json의 scores[contentPath]를 갱신한다(score, factCheck, rubric, reason, factIssues, contentHash, evaluatedAt YYYY-MM-DD).
+          5. node scripts/quality-audit.mjs를 실행해 스키마 오류나 하드캡 위반이 없는지 확인한다.
+          6. factCheck: fail 문서가 있으면 기존 열린 inbox:bug 이슈와 중복되지 않는지 확인한 뒤 사실 오류 수정 이슈를 gh issue create --label inbox:bug로 등록한다.
+          7. 한국어 PR 요약 본문을 /tmp/quality-pr-body.md에 저장하고 현재 브랜치에 커밋한다."
+
+      - name: Enforce guardrail, push branch, and open/update Draft PR
+        if: steps.check_key.outputs.ready == 'true' && steps.pending.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          rm -rf .gemini gemini-artifacts
+
+          CHANGED="$(git diff --name-only origin/main...HEAD; git status --porcelain | awk '{print $2}')"
+          DISALLOWED="$(echo "$CHANGED" | grep -v '^$' | grep -v '^docs/quality-scores\.json$' || true)"
+          if [ -n "$DISALLOWED" ]; then
+            echo "::error::가드레일 위반: docs/quality-scores.json 외 파일이 변경되었습니다:"
+            echo "$DISALLOWED"
+            exit 1
+          fi
+
+          if [ -n "$(git status --porcelain)" ]; then
+            git add docs/quality-scores.json
+            git commit -m "chore(quality): AI 문서 품질·사실 검증 점수 갱신"
+          fi
+
+          if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then
+            echo "변경 사항 없음 — PR 생성 생략"
+            exit 0
+          fi
+
+          node scripts/quality-audit.mjs --json > /dev/null
+
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.extraHeader="Authorization: Basic $AUTH" push --force-with-lease origin "HEAD:$BRANCH"
+
+          BODY_FILE="/tmp/quality-pr-body.md"
+          if [ ! -s "$BODY_FILE" ]; then
+            printf '## AI 문서 품질·사실 검증 갱신\n\n`audit-quality.yml`이 `docs/quality-scores.json`을 증분 갱신했습니다.\n' > "$BODY_FILE"
+          fi
+
+          EXISTING_PR="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --body-file "$BODY_FILE"
+          else
+            gh pr create --draft --base main --head "$BRANCH" \
+              --title "chore(quality): AI 문서 품질·사실 검증 갱신 ($(date +%Y-%m-%d))" \
+              --body-file "$BODY_FILE"
+          fi
