@@ -1,0 +1,839 @@
+{
+    "schemaVersion":  1,
+    "scale":  "1-5",
+    "scores":  {
+                   "skills/backend-engineering/references/api-design/index.md":  {
+                                                                                     "score":  5,
+                                                                                     "factCheck":  "pass",
+                                                                                     "rubric":  {
+                                                                                                    "factualAccuracy":  1,
+                                                                                                    "clarityAndDepth":  1,
+                                                                                                    "consistency":  1,
+                                                                                                    "freshness":  1,
+                                                                                                    "toneAndStructure":  1
+                                                                                                },
+                                                                                     "reason":  "HTTP API 경로·상태 코드·DTO 정규화·커서 페이징·OpenAPI 계약 규칙이 프레임워크 중립적으로 명확히 명세되어 있으며 사실·정합성 오류가 없습니다.",
+                                                                                     "factIssues":  [
+
+                                                                                                    ],
+                                                                                     "contentHash":  "6521c9d3e090eefa",
+                                                                                     "evaluatedAt":  "2026-11-28"
+                                                                                 },
+                   "skills/backend-engineering/references/api-design/springboot.md":  {
+                                                                                          "score":  4,
+                                                                                          "factCheck":  "pass",
+                                                                                          "rubric":  {
+                                                                                                         "factualAccuracy":  1,
+                                                                                                         "clarityAndDepth":  1,
+                                                                                                         "consistency":  0,
+                                                                                                         "freshness":  1,
+                                                                                                         "toneAndStructure":  1
+                                                                                                     },
+                                                                                          "reason":  "Spring WebMVC·Bean Validation·springdoc 바인딩과 레코드 정규화 기준은 정확하나, `./gradlew exportOpenApi` 태스크가 연결된 프로젝트 구성 플레이북·표준 라이브러리 문서에 정의되어 있지 않아 정합성이 비어 있습니다.",
+                                                                                          "factIssues":  [
+
+                                                                                                         ],
+                                                                                          "contentHash":  "1f41cc88687ff7d1",
+                                                                                          "evaluatedAt":  "2026-11-28"
+                                                                                      },
+                   "skills/backend-engineering/references/code-style/index.md":  {
+                                                                                     "score":  4,
+                                                                                     "factCheck":  "pass",
+                                                                                     "rubric":  {
+                                                                                                    "factualAccuracy":  1,
+                                                                                                    "clarityAndDepth":  1,
+                                                                                                    "consistency":  0,
+                                                                                                    "freshness":  1,
+                                                                                                    "toneAndStructure":  1
+                                                                                                },
+                                                                                     "reason":  "역할별 네이밍·불변성·품질 도구 역할 분리 규칙은 명확하고 정확하나, 공통 문서(`index.md`) 본문에 특정 라이브러리명(`JooqAttachmentRepository`)과 Java 고유 예외 타입(`Throwable`, `Error`)이 포함되어 프레임워크·언어 중립성 원칙과 어긋납니다.",
+                                                                                     "factIssues":  [
+
+                                                                                                    ],
+                                                                                     "contentHash":  "4904c1dc36e96d90",
+                                                                                     "evaluatedAt":  "2026-11-28"
+                                                                                 },
+                   "skills/backend-engineering/references/code-style/springboot.md":  {
+                                                                                          "score":  5,
+                                                                                          "factCheck":  "pass",
+                                                                                          "rubric":  {
+                                                                                                         "factualAccuracy":  1,
+                                                                                                         "clarityAndDepth":  1,
+                                                                                                         "consistency":  1,
+                                                                                                         "freshness":  1,
+                                                                                                         "toneAndStructure":  1
+                                                                                                     },
+                                                                                          "reason":  "Spotless·Checkstyle·SpotBugs 규칙명과 예외 기준, `lombok.config` 키, Java `record` 방어 복사 패턴이 모두 정확하며 관련 프로젝트 구성 문서와 일관됩니다.",
+                                                                                          "factIssues":  [
+
+                                                                                                         ],
+                                                                                          "contentHash":  "f2df43c7ef49e1e2",
+                                                                                          "evaluatedAt":  "2026-11-28"
+                                                                                      },
+                   "skills/backend-engineering/references/components-and-flow/index.md":  {
+                                                                                              "score":  4,
+                                                                                              "factCheck":  "pass",
+                                                                                              "rubric":  {
+                                                                                                             "factualAccuracy":  1,
+                                                                                                             "clarityAndDepth":  1,
+                                                                                                             "consistency":  0,
+                                                                                                             "freshness":  1,
+                                                                                                             "toneAndStructure":  1
+                                                                                                         },
+                                                                                              "reason":  "컨텍스트 내부 계층 책임·호출 방향·규모별 분할 기준이 명확하고 도식도 정확하나, 공통 문서(`index.md`) 상단에 특정 스택 이름(`Spring Boot`)을 직접 표기해 프레임워크 중립성 원칙에 어긋납니다.",
+                                                                                              "factIssues":  [
+
+                                                                                                             ],
+                                                                                              "contentHash":  "db6ec0f526d1afbd",
+                                                                                              "evaluatedAt":  "2026-11-28"
+                                                                                          },
+                   "skills/backend-engineering/references/components-and-flow/springboot.md":  {
+                                                                                                   "score":  5,
+                                                                                                   "factCheck":  "pass",
+                                                                                                   "rubric":  {
+                                                                                                                  "factualAccuracy":  1,
+                                                                                                                  "clarityAndDepth":  1,
+                                                                                                                  "consistency":  1,
+                                                                                                                  "freshness":  1,
+                                                                                                                  "toneAndStructure":  1
+                                                                                                              },
+                                                                                                   "reason":  "공통 계층 구조와 트랜잭션 경계(`readOnly`, `Propagation.MANDATORY`), 피처·애그리거트 분리 규칙이 Spring Boot 어노테이션과 패키지 예시로 정확하고 일관되게 매핑되어 있습니다.",
+                                                                                                   "factIssues":  [
+
+                                                                                                                  ],
+                                                                                                   "contentHash":  "2fdbd09f873add60",
+                                                                                                   "evaluatedAt":  "2026-11-28"
+                                                                                               },
+                   "skills/backend-engineering/references/data-access/index.md":  {
+                                                                                      "score":  5,
+                                                                                      "factCheck":  "pass",
+                                                                                      "rubric":  {
+                                                                                                     "factualAccuracy":  1,
+                                                                                                     "clarityAndDepth":  1,
+                                                                                                     "consistency":  1,
+                                                                                                     "freshness":  1,
+                                                                                                     "toneAndStructure":  1
+                                                                                                 },
+                                                                                      "reason":  "읽기 전용 트랜잭션 분리 근거를 DB 중립적으로 바로잡아 명령·조회 분리와 컨텍스트 경계 규칙이 명료합니다.",
+                                                                                      "factIssues":  [
+
+                                                                                                     ],
+                                                                                      "contentHash":  "9dad248546fd626c",
+                                                                                      "evaluatedAt":  "2026-11-28"
+                                                                                  },
+                   "skills/backend-engineering/references/data-access/springboot.md":  {
+                                                                                           "score":  5,
+                                                                                           "factCheck":  "pass",
+                                                                                           "rubric":  {
+                                                                                                          "factualAccuracy":  1,
+                                                                                                          "clarityAndDepth":  1,
+                                                                                                          "consistency":  1,
+                                                                                                          "freshness":  1,
+                                                                                                          "toneAndStructure":  1
+                                                                                                      },
+                                                                                           "reason":  "jOOQ DDLDatabase 파서 주석, SQLite JDBC URL 파라미터, Spring Boot ExceptionTranslatorExecuteListener 출처를 정확히 정리했습니다.",
+                                                                                           "factIssues":  [
+
+                                                                                                          ],
+                                                                                           "contentHash":  "27934150d4ec766e",
+                                                                                           "evaluatedAt":  "2026-11-28"
+                                                                                       },
+                   "skills/backend-engineering/references/directory-structure/index.md":  {
+                                                                                              "score":  5,
+                                                                                              "factCheck":  "pass",
+                                                                                              "rubric":  {
+                                                                                                             "factualAccuracy":  1,
+                                                                                                             "clarityAndDepth":  1,
+                                                                                                             "consistency":  1,
+                                                                                                             "freshness":  1,
+                                                                                                             "toneAndStructure":  1
+                                                                                                         },
+                                                                                              "reason":  "업무 컨텍스트와 기술 기반(`shared`) 분리, 컨텍스트 내부 3계층, 의존성 경계 표가 프레임워크 중립적이고 모호함 없이 명세되어 있습니다.",
+                                                                                              "factIssues":  [
+
+                                                                                                             ],
+                                                                                              "contentHash":  "23312d6695868ff3",
+                                                                                              "evaluatedAt":  "2026-11-28"
+                                                                                          },
+                   "skills/backend-engineering/references/directory-structure/springboot.md":  {
+                                                                                                   "score":  5,
+                                                                                                   "factCheck":  "pass",
+                                                                                                   "rubric":  {
+                                                                                                                  "factualAccuracy":  1,
+                                                                                                                  "clarityAndDepth":  1,
+                                                                                                                  "consistency":  1,
+                                                                                                                  "freshness":  1,
+                                                                                                                  "toneAndStructure":  1
+                                                                                                              },
+                                                                                                   "reason":  "Gradle·Spring Boot 디렉토리와 패키지 배치, `ArchitectureTest` 금지 import 경계 표가 공통 구조 기준 및 프로젝트 구성 플레이북과 정확히 일치합니다.",
+                                                                                                   "factIssues":  [
+
+                                                                                                                  ],
+                                                                                                   "contentHash":  "76e13c0e57f7ea33",
+                                                                                                   "evaluatedAt":  "2026-11-28"
+                                                                                               },
+                   "skills/backend-engineering/references/error-handling/index.md":  {
+                                                                                         "score":  5,
+                                                                                         "factCheck":  "pass",
+                                                                                         "rubric":  {
+                                                                                                        "factualAccuracy":  1,
+                                                                                                        "clarityAndDepth":  1,
+                                                                                                        "consistency":  1,
+                                                                                                        "freshness":  1,
+                                                                                                        "toneAndStructure":  1
+                                                                                                    },
+                                                                                         "reason":  "RFC 9457 Problem Details 응답 스키마, 계층별 예외 분류, 에러 코드 접두사, `traceId` 추적 및 로그 레벨 기준이 프레임워크 중립적이고 명확하게 정의되어 있습니다.",
+                                                                                         "factIssues":  [
+
+                                                                                                        ],
+                                                                                         "contentHash":  "6c194d8b3816c9b7",
+                                                                                         "evaluatedAt":  "2026-11-28"
+                                                                                     },
+                   "skills/backend-engineering/references/error-handling/springboot.md":  {
+                                                                                              "score":  4,
+                                                                                              "factCheck":  "pass",
+                                                                                              "rubric":  {
+                                                                                                             "factualAccuracy":  1,
+                                                                                                             "clarityAndDepth":  1,
+                                                                                                             "consistency":  0,
+                                                                                                             "freshness":  1,
+                                                                                                             "toneAndStructure":  1
+                                                                                                         },
+                                                                                              "reason":  "Spring Boot 4·Jackson 3 기준의 예외 매핑과 `ProblemDetail` 처리 기준은 정확하나, `shared.web`의 `GlobalExceptionHandler`가 컨텍스트 접두사 코드(`AUTH_FORBIDDEN`)를 반환하는 방식이 `shared` 독립성·에러 코드 접두사 규칙과 충돌할 여지를 설명하지 않았습니다.",
+                                                                                              "factIssues":  [
+
+                                                                                                             ],
+                                                                                              "contentHash":  "92494043130a9cfe",
+                                                                                              "evaluatedAt":  "2026-11-28"
+                                                                                          },
+                   "skills/backend-engineering/references/standard-libraries/index.md":  {
+                                                                                             "score":  5,
+                                                                                             "factCheck":  "pass",
+                                                                                             "rubric":  {
+                                                                                                            "factualAccuracy":  1,
+                                                                                                            "clarityAndDepth":  1,
+                                                                                                            "consistency":  1,
+                                                                                                            "freshness":  1,
+                                                                                                            "toneAndStructure":  1
+                                                                                                        },
+                                                                                             "reason":  "백엔드 표준 지정 영역 12개와 중복 금지·선택 도입·생성 코드 제외·테스트 분리 원칙이 프레임워크 중립적이고 간결하게 명세되어 있습니다.",
+                                                                                             "factIssues":  [
+
+                                                                                                            ],
+                                                                                             "contentHash":  "07e3b7acdd65f3a3",
+                                                                                             "evaluatedAt":  "2026-11-28"
+                                                                                         },
+                   "skills/backend-engineering/references/standard-libraries/springboot.md":  {
+                                                                                                  "score":  5,
+                                                                                                  "factCheck":  "pass",
+                                                                                                  "rubric":  {
+                                                                                                                 "factualAccuracy":  1,
+                                                                                                                 "clarityAndDepth":  1,
+                                                                                                                 "consistency":  1,
+                                                                                                                 "freshness":  1,
+                                                                                                                 "toneAndStructure":  1
+                                                                                                             },
+                                                                                                  "reason":  "Spring Boot 4.x 기준 JUnit 6 표기를 반영해 전체 라이브러리 목록과 기준이 최신 스펙과 일치합니다.",
+                                                                                                  "factIssues":  [
+
+                                                                                                                 ],
+                                                                                                  "contentHash":  "054b41acc3e5c9a5",
+                                                                                                  "evaluatedAt":  "2026-11-28"
+                                                                                              },
+                   "skills/frontend-engineering/references/code-style/angular.md":  {
+                                                                                        "score":  4,
+                                                                                        "factCheck":  "pass",
+                                                                                        "rubric":  {
+                                                                                                       "factualAccuracy":  1,
+                                                                                                       "clarityAndDepth":  0,
+                                                                                                       "consistency":  1,
+                                                                                                       "freshness":  1,
+                                                                                                       "toneAndStructure":  1
+                                                                                                   },
+                                                                                        "reason":  "Angular 19·20+ 스타일 가이드와 Signal 규칙을 정확히 따르지만, ThemeSync 예시가 DI 컨텍스트용 데코레이터를 생략했고 본문에서 강조한 onCleanup·takeUntilDestroyed 대신 destroyRef.onDestroy만 보여 줍니다.",
+                                                                                        "factIssues":  [
+
+                                                                                                       ],
+                                                                                        "contentHash":  "1c8f7b7eeb0fe612",
+                                                                                        "evaluatedAt":  "2026-11-28"
+                                                                                    },
+                   "skills/frontend-engineering/references/code-style/index.md":  {
+                                                                                      "score":  4,
+                                                                                      "factCheck":  "pass",
+                                                                                      "rubric":  {
+                                                                                                     "factualAccuracy":  1,
+                                                                                                     "clarityAndDepth":  1,
+                                                                                                     "consistency":  0,
+                                                                                                     "freshness":  1,
+                                                                                                     "toneAndStructure":  1
+                                                                                                 },
+                                                                                      "reason":  "파생값·명령·부수 효과 경계와 TypeScript 위생 기준이 명확하나, 프레임워크 중립 공통 문서에 TanStack Router 전용 파일명(routeTree.gen.ts)과 React식 식별자(initializedRef)가 섞여 있습니다.",
+                                                                                      "factIssues":  [
+
+                                                                                                     ],
+                                                                                      "contentHash":  "e3b44ecfe95649d8",
+                                                                                      "evaluatedAt":  "2026-11-28"
+                                                                                  },
+                   "skills/frontend-engineering/references/code-style/react-tanstack.md":  {
+                                                                                               "score":  5,
+                                                                                               "factCheck":  "pass",
+                                                                                               "rubric":  {
+                                                                                                              "factualAccuracy":  1,
+                                                                                                              "clarityAndDepth":  1,
+                                                                                                              "consistency":  1,
+                                                                                                              "freshness":  1,
+                                                                                                              "toneAndStructure":  1
+                                                                                                          },
+                                                                                               "reason":  "React·TanStack 파일 명명, 렌더 중 파생 계산, useEffect 외부 동기화 경계와 StrictMode 대응 기준이 오류 없이 명확하고 일관되게 작성되어 있습니다.",
+                                                                                               "factIssues":  [
+
+                                                                                                              ],
+                                                                                               "contentHash":  "2eebb08cb499d968",
+                                                                                               "evaluatedAt":  "2026-11-28"
+                                                                                           },
+                   "skills/frontend-engineering/references/components-and-flow/angular.md":  {
+                                                                                                 "score":  5,
+                                                                                                 "factCheck":  "pass",
+                                                                                                 "rubric":  {
+                                                                                                                "factualAccuracy":  1,
+                                                                                                                "clarityAndDepth":  1,
+                                                                                                                "consistency":  1,
+                                                                                                                "freshness":  1,
+                                                                                                                "toneAndStructure":  1
+                                                                                                            },
+                                                                                                 "reason":  "draftName을 signal()로 통일하고 Api.get 시그니처를 인접 레퍼런스와 일치시켜 zoneless 환경 정합성을 확보했습니다.",
+                                                                                                 "factIssues":  [
+
+                                                                                                                ],
+                                                                                                 "contentHash":  "daf3226ab9d866d3",
+                                                                                                 "evaluatedAt":  "2026-11-28"
+                                                                                             },
+                   "skills/frontend-engineering/references/components-and-flow/index.md":  {
+                                                                                               "score":  4,
+                                                                                               "factCheck":  "pass",
+                                                                                               "rubric":  {
+                                                                                                              "factualAccuracy":  1,
+                                                                                                              "clarityAndDepth":  1,
+                                                                                                              "consistency":  0,
+                                                                                                              "freshness":  1,
+                                                                                                              "toneAndStructure":  1
+                                                                                                          },
+                                                                                               "reason":  "다섯 실행 구성 요소의 책임과 금지 경계가 명확하게 명세되어 있으나 공통 문서 본문에 커스텀 훅·Injectable 서비스 같은 스택 고유 용어가 예시로 섞여 있고 상태 소유 경계 표가 state-and-data-flow 문서와 링크 없이 중복됩니다.",
+                                                                                               "factIssues":  [
+
+                                                                                                              ],
+                                                                                               "contentHash":  "58d347aa9e9e891f",
+                                                                                               "evaluatedAt":  "2026-11-28"
+                                                                                           },
+                   "skills/frontend-engineering/references/components-and-flow/react-tanstack.md":  {
+                                                                                                        "score":  5,
+                                                                                                        "factCheck":  "pass",
+                                                                                                        "rubric":  {
+                                                                                                                       "factualAccuracy":  1,
+                                                                                                                       "clarityAndDepth":  1,
+                                                                                                                       "consistency":  1,
+                                                                                                                       "freshness":  1,
+                                                                                                                       "toneAndStructure":  1
+                                                                                                                   },
+                                                                                                        "reason":  "ItemsView에서 getRouteApi()를 사용해 page.tsx와의 순환 참조를 제거하고 코드 분할 권장 패턴을 지켰습니다.",
+                                                                                                        "factIssues":  [
+
+                                                                                                                       ],
+                                                                                                        "contentHash":  "1f02f693771ef5a7",
+                                                                                                        "evaluatedAt":  "2026-11-28"
+                                                                                                    },
+                   "skills/frontend-engineering/references/directory-structure/angular.md":  {
+                                                                                                 "score":  4,
+                                                                                                 "factCheck":  "pass",
+                                                                                                 "rubric":  {
+                                                                                                                "factualAccuracy":  1,
+                                                                                                                "clarityAndDepth":  1,
+                                                                                                                "consistency":  0,
+                                                                                                                "freshness":  1,
+                                                                                                                "toneAndStructure":  1
+                                                                                                            },
+                                                                                                 "reason":  "routes.ts 기본 내보내기(satisfies Routes)와 loadChildren 지연 로딩 구성은 정확하지만, 트리 예시의 items.api.ts 파일명이 code-style/angular.md 등 다른 Angular 레퍼런스의 items.ts 규칙과 충돌합니다.",
+                                                                                                 "factIssues":  [
+
+                                                                                                                ],
+                                                                                                 "contentHash":  "82530f604f6f83b8",
+                                                                                                 "evaluatedAt":  "2026-11-28"
+                                                                                             },
+                   "skills/frontend-engineering/references/directory-structure/index.md":  {
+                                                                                               "score":  3,
+                                                                                               "factCheck":  "pass",
+                                                                                               "rubric":  {
+                                                                                                              "factualAccuracy":  1,
+                                                                                                              "clarityAndDepth":  1,
+                                                                                                              "consistency":  0,
+                                                                                                              "freshness":  1,
+                                                                                                              "toneAndStructure":  0
+                                                                                                          },
+                                                                                               "reason":  "FSD v2.1의 Pages-First·processes 폐기·@x 크로스 임포트 명세는 정확하나, 서머리에 금지된 메타 동사(정리합니다)를 썼고 하단 /design-system/overview 링크가 실제 사이트 경로(/webapp/design-system/overview)와 어긋납니다.",
+                                                                                               "factIssues":  [
+
+                                                                                                              ],
+                                                                                               "contentHash":  "73efef860c31c3f1",
+                                                                                               "evaluatedAt":  "2026-11-28"
+                                                                                           },
+                   "skills/frontend-engineering/references/directory-structure/react-tanstack.md":  {
+                                                                                                        "score":  5,
+                                                                                                        "factCheck":  "pass",
+                                                                                                        "rubric":  {
+                                                                                                                       "factualAccuracy":  1,
+                                                                                                                       "clarityAndDepth":  1,
+                                                                                                                       "consistency":  1,
+                                                                                                                       "freshness":  1,
+                                                                                                                       "toneAndStructure":  1
+                                                                                                                   },
+                                                                                                        "reason":  "@tanstack/router-plugin/vite의 tanstackRouter·indexToken: \"page\"·routeFileIgnorePattern 설정과 FSD 레이어 경계가 실제 저장소 구성 및 최신 API와 정확히 일치합니다.",
+                                                                                                        "factIssues":  [
+
+                                                                                                                       ],
+                                                                                                        "contentHash":  "46c1ac2fe609ddae",
+                                                                                                        "evaluatedAt":  "2026-11-28"
+                                                                                                    },
+                   "skills/frontend-engineering/references/rendering/angular.md":  {
+                                                                                       "score":  5,
+                                                                                       "factCheck":  "pass",
+                                                                                       "rubric":  {
+                                                                                                      "factualAccuracy":  1,
+                                                                                                      "clarityAndDepth":  1,
+                                                                                                      "consistency":  1,
+                                                                                                      "freshness":  1,
+                                                                                                      "toneAndStructure":  1
+                                                                                                  },
+                                                                                       "reason":  "Angular Router의 loadComponent·resolve 실행 순서와 Angular 19+ ServerRoute(RenderMode.Prerender)·outputMode static 기준을 정확히 반영했습니다.",
+                                                                                       "factIssues":  [
+
+                                                                                                      ],
+                                                                                       "contentHash":  "d260d098acf82a11",
+                                                                                       "evaluatedAt":  "2026-11-28"
+                                                                                   },
+                   "skills/frontend-engineering/references/rendering/index.md":  {
+                                                                                     "score":  4,
+                                                                                     "factCheck":  "pass",
+                                                                                     "rubric":  {
+                                                                                                    "factualAccuracy":  1,
+                                                                                                    "clarityAndDepth":  1,
+                                                                                                    "consistency":  0,
+                                                                                                    "freshness":  1,
+                                                                                                    "toneAndStructure":  1
+                                                                                                },
+                                                                                     "reason":  "CSR·SSG·SSR 선택 기준과 웹폰트·스플래시 타이밍 명세가 구체적이고 정확하나, 3절의 preload() 대기 경계 우회 래퍼와 라우터 자체 캐시 수명 분리 규칙은 React·TanStack 전용 구현을 공통 문서에 일반화해 Angular 문서와 대응되지 않습니다.",
+                                                                                     "factIssues":  [
+
+                                                                                                    ],
+                                                                                     "contentHash":  "7343ab30116688fa",
+                                                                                     "evaluatedAt":  "2026-11-28"
+                                                                                 },
+                   "skills/frontend-engineering/references/rendering/react-tanstack.md":  {
+                                                                                              "score":  5,
+                                                                                              "factCheck":  "pass",
+                                                                                              "rubric":  {
+                                                                                                             "factualAccuracy":  1,
+                                                                                                             "clarityAndDepth":  1,
+                                                                                                             "consistency":  1,
+                                                                                                             "freshness":  1,
+                                                                                                             "toneAndStructure":  1
+                                                                                                         },
+                                                                                              "reason":  "AppBootGate가 스플래시를 페이드아웃 완료까지 유지하도록 바로잡고 ensureQueryData 예시도 일관되게 맞췄습니다.",
+                                                                                              "factIssues":  [
+
+                                                                                                             ],
+                                                                                              "contentHash":  "1fa2fffdaa3e5548",
+                                                                                              "evaluatedAt":  "2026-11-28"
+                                                                                          },
+                   "skills/frontend-engineering/references/routing/angular.md":  {
+                                                                                     "score":  5,
+                                                                                     "factCheck":  "pass",
+                                                                                     "rubric":  {
+                                                                                                    "factualAccuracy":  1,
+                                                                                                    "clarityAndDepth":  1,
+                                                                                                    "consistency":  1,
+                                                                                                    "freshness":  1,
+                                                                                                    "toneAndStructure":  1
+                                                                                                },
+                                                                                     "reason":  "currentUrl Signal과 ItemPanelService의 location.subscribe·location.back() 처리를 보완해 뒤로가기·히스토리 정합성을 확보했습니다.",
+                                                                                     "factIssues":  [
+
+                                                                                                    ],
+                                                                                     "contentHash":  "586bb1d7f8ec819d",
+                                                                                     "evaluatedAt":  "2026-11-28"
+                                                                                 },
+                   "skills/frontend-engineering/references/routing/index.md":  {
+                                                                                   "score":  4,
+                                                                                   "factCheck":  "pass",
+                                                                                   "rubric":  {
+                                                                                                  "factualAccuracy":  1,
+                                                                                                  "clarityAndDepth":  1,
+                                                                                                  "consistency":  0,
+                                                                                                  "freshness":  1,
+                                                                                                  "toneAndStructure":  1
+                                                                                              },
+                                                                                   "reason":  "리소스 주소 계약·intent prefetch·대기 표시·CLS 기준이 구체적이지만, /design-system/* 및 /backend/* 링크 4건에 /webapp 접두가 빠져 사이트 라우트와 어긋나고 ?panel= 쿼리 규칙이 Angular 스택 구현과 일치하지 않습니다.",
+                                                                                   "factIssues":  [
+
+                                                                                                  ],
+                                                                                   "contentHash":  "91e2f6ab88262719",
+                                                                                   "evaluatedAt":  "2026-11-28"
+                                                                               },
+                   "skills/frontend-engineering/references/routing/react-tanstack.md":  {
+                                                                                            "score":  4,
+                                                                                            "factCheck":  "pass",
+                                                                                            "rubric":  {
+                                                                                                           "factualAccuracy":  1,
+                                                                                                           "clarityAndDepth":  0,
+                                                                                                           "consistency":  1,
+                                                                                                           "freshness":  1,
+                                                                                                           "toneAndStructure":  1
+                                                                                                       },
+                                                                                            "reason":  "createRouter 옵션(unmaskOnReload·defaultPendingMs: Infinity 등)과 RouteStage·useOpenPanel 구현이 최신 TanStack Router v1 동작과 일치하지만, useIntentPreload가 쿼리를 포함할 수 있는 href를 preloadRoute({ to: href as never })로 넘기고 as never 단언을 반복합니다.",
+                                                                                            "factIssues":  [
+
+                                                                                                           ],
+                                                                                            "contentHash":  "07d43335ee892e7a",
+                                                                                            "evaluatedAt":  "2026-11-28"
+                                                                                        },
+                   "skills/frontend-engineering/references/standard-libraries/angular.md":  {
+                                                                                                "score":  5,
+                                                                                                "factCheck":  "pass",
+                                                                                                "rubric":  {
+                                                                                                               "factualAccuracy":  1,
+                                                                                                               "clarityAndDepth":  1,
+                                                                                                               "consistency":  1,
+                                                                                                               "freshness":  1,
+                                                                                                               "toneAndStructure":  1
+                                                                                                           },
+                                                                                                "reason":  "Angular 템플릿 검사를 ngc(@angular/compiler-cli) 기준으로 바로잡아 도구 매핑과 적용 기준이 정확하고 명료합니다.",
+                                                                                                "factIssues":  [
+
+                                                                                                               ],
+                                                                                                "contentHash":  "19df31e966e22643",
+                                                                                                "evaluatedAt":  "2026-11-28"
+                                                                                            },
+                   "skills/frontend-engineering/references/standard-libraries/index.md":  {
+                                                                                              "score":  4,
+                                                                                              "factCheck":  "pass",
+                                                                                              "rubric":  {
+                                                                                                             "factualAccuracy":  1,
+                                                                                                             "clarityAndDepth":  0,
+                                                                                                             "consistency":  1,
+                                                                                                             "freshness":  1,
+                                                                                                             "toneAndStructure":  1
+                                                                                                         },
+                                                                                              "reason":  "프레임워크 중립성과 영역 구분·문체는 깔끔하나 선택 도구 도입 기준(\u0027실제 복잡도가 생겼을 때\u0027)이나 표준 교체·예외 승인 경계가 추상적이어서 레퍼런스 기준으로는 판단 근거가 다소 얇습니다.",
+                                                                                              "factIssues":  [
+
+                                                                                                             ],
+                                                                                              "contentHash":  "8777c127cd507a94",
+                                                                                              "evaluatedAt":  "2026-11-28"
+                                                                                          },
+                   "skills/frontend-engineering/references/standard-libraries/react-tanstack.md":  {
+                                                                                                       "score":  4,
+                                                                                                       "factCheck":  "pass",
+                                                                                                       "rubric":  {
+                                                                                                                      "factualAccuracy":  1,
+                                                                                                                      "clarityAndDepth":  1,
+                                                                                                                      "consistency":  0,
+                                                                                                                      "freshness":  1,
+                                                                                                                      "toneAndStructure":  1
+                                                                                                                  },
+                                                                                                       "reason":  "React 19·Vite·TanStack Router/Query·Tailwind CSS v4·Base UI(@base-ui/react) 등 최신 패키지명과 적용 기준이 정확하나, 공통 문서(index.md)에 정의된 \u0027선택 | 폼 · 스키마 검증\u0027 영역이 표에서 누락되었습니다.",
+                                                                                                       "factIssues":  [
+
+                                                                                                                      ],
+                                                                                                       "contentHash":  "8ada3039fef91e1b",
+                                                                                                       "evaluatedAt":  "2026-11-28"
+                                                                                                   },
+                   "skills/frontend-engineering/references/state-and-data-flow/angular.md":  {
+                                                                                                 "score":  5,
+                                                                                                 "factCheck":  "pass",
+                                                                                                 "rubric":  {
+                                                                                                                "factualAccuracy":  1,
+                                                                                                                "clarityAndDepth":  1,
+                                                                                                                "consistency":  1,
+                                                                                                                "freshness":  1,
+                                                                                                                "toneAndStructure":  1
+                                                                                                            },
+                                                                                                 "reason":  "ServerState.invalidate의 활성 구독 기준 재조회와 ItemSearchBar.submitNow()의 디바운스·AbortController 취소를 정확히 보완했습니다.",
+                                                                                                 "factIssues":  [
+
+                                                                                                                ],
+                                                                                                 "contentHash":  "9815938c2f72db6a",
+                                                                                                 "evaluatedAt":  "2026-11-28"
+                                                                                             },
+                   "skills/frontend-engineering/references/state-and-data-flow/index.md":  {
+                                                                                               "score":  4,
+                                                                                               "factCheck":  "pass",
+                                                                                               "rubric":  {
+                                                                                                              "factualAccuracy":  1,
+                                                                                                              "clarityAndDepth":  1,
+                                                                                                              "consistency":  0,
+                                                                                                              "freshness":  1,
+                                                                                                              "toneAndStructure":  1
+                                                                                                          },
+                                                                                               "reason":  "상태 소유 경계, 초안 분리·판본 비교, 디바운스·요청 취소 규칙이 명확하고 프레임워크 중립적이지만, 84행의 /design-system/ui-states 링크에 /webapp 접두가 빠져 실제 사이트 라우트와 불일치합니다.",
+                                                                                               "factIssues":  [
+
+                                                                                                              ],
+                                                                                               "contentHash":  "a90949774b257102",
+                                                                                               "evaluatedAt":  "2026-11-28"
+                                                                                           },
+                   "skills/frontend-engineering/references/state-and-data-flow/react-tanstack.md":  {
+                                                                                                        "score":  5,
+                                                                                                        "factCheck":  "pass",
+                                                                                                        "rubric":  {
+                                                                                                                       "factualAccuracy":  1,
+                                                                                                                       "clarityAndDepth":  1,
+                                                                                                                       "consistency":  1,
+                                                                                                                       "freshness":  1,
+                                                                                                                       "toneAndStructure":  1
+                                                                                                                   },
+                                                                                                        "reason":  "TanStack Query v5 ensureQueryData 기본 동작 설명과 상위 접두 키 무효화를 정확히 정리했습니다.",
+                                                                                                        "factIssues":  [
+
+                                                                                                                       ],
+                                                                                                        "contentHash":  "9d0a34a7f6d4dc20",
+                                                                                                        "evaluatedAt":  "2026-11-28"
+                                                                                                    },
+                   "skills/vibe/playbooks/backend-setup/index.md":  {
+                                                                        "score":  5,
+                                                                        "factCheck":  "pass",
+                                                                        "rubric":  {
+                                                                                       "factualAccuracy":  1,
+                                                                                       "clarityAndDepth":  1,
+                                                                                       "consistency":  1,
+                                                                                       "freshness":  1,
+                                                                                       "toneAndStructure":  1
+                                                                                   },
+                                                                        "reason":  "프레임워크 중립성을 유지하면서 초기화부터 경계 테스트·동작 확인까지 7단계를 빠짐없이 정리했고 Spring Boot 스택 문서 및 레퍼런스와도 정합합니다.",
+                                                                        "factIssues":  [
+
+                                                                                       ],
+                                                                        "contentHash":  "ed24c28158dce923",
+                                                                        "evaluatedAt":  "2026-11-28"
+                                                                    },
+                   "skills/vibe/playbooks/backend-setup/springboot.md":  {
+                                                                             "score":  5,
+                                                                             "factCheck":  "pass",
+                                                                             "rubric":  {
+                                                                                            "factualAccuracy":  1,
+                                                                                            "clarityAndDepth":  1,
+                                                                                            "consistency":  1,
+                                                                                            "freshness":  1,
+                                                                                            "toneAndStructure":  1
+                                                                                        },
+                                                                             "reason":  "Gradle 9 호환 integrationTest 설정, jooq-meta-extensions, springdoc OpenAPI 경로 설정까지 보완해 재현성이 정확합니다.",
+                                                                             "factIssues":  [
+
+                                                                                            ],
+                                                                             "contentHash":  "fc6e033411a59ee5",
+                                                                             "evaluatedAt":  "2026-11-28"
+                                                                         },
+                   "skills/vibe/playbooks/frontend-setup/angular.md":  {
+                                                                           "score":  4,
+                                                                           "factCheck":  "pass",
+                                                                           "rubric":  {
+                                                                                          "factualAccuracy":  1,
+                                                                                          "clarityAndDepth":  1,
+                                                                                          "consistency":  0,
+                                                                                          "freshness":  1,
+                                                                                          "toneAndStructure":  1
+                                                                                      },
+                                                                           "reason":  "Angular Standalone·Tailwind CSS v4·라우터·프록시 설정과 API는 최신 기준에 맞고 정확하지만, 공통 플레이북과 Angular 표준 라이브러리 문서가 요구하는 ESLint·Prettier·Knip 의존성 및 check 스크립트 설정이 빠져 있습니다.",
+                                                                           "factIssues":  [
+
+                                                                                          ],
+                                                                           "contentHash":  "947ee1c065525ede",
+                                                                           "evaluatedAt":  "2026-11-28"
+                                                                       },
+                   "skills/vibe/playbooks/frontend-setup/index.md":  {
+                                                                         "score":  5,
+                                                                         "factCheck":  "pass",
+                                                                         "rubric":  {
+                                                                                        "factualAccuracy":  1,
+                                                                                        "clarityAndDepth":  1,
+                                                                                        "consistency":  1,
+                                                                                        "freshness":  1,
+                                                                                        "toneAndStructure":  1
+                                                                                    },
+                                                                         "reason":  "프레임워크 중립성을 지키면서 런타임·별칭·표준 라이브러리·라우팅·프록시·품질 검사·동작 확인까지 7단계로 빠짐없이 구성했고 연결 레퍼런스와도 정확히 맞물립니다.",
+                                                                         "factIssues":  [
+
+                                                                                        ],
+                                                                         "contentHash":  "5fdc00d94d62fed0",
+                                                                         "evaluatedAt":  "2026-11-28"
+                                                                     },
+                   "skills/vibe/playbooks/frontend-setup/react-tanstack.md":  {
+                                                                                  "score":  5,
+                                                                                  "factCheck":  "pass",
+                                                                                  "rubric":  {
+                                                                                                 "factualAccuracy":  1,
+                                                                                                 "clarityAndDepth":  1,
+                                                                                                 "consistency":  1,
+                                                                                                 "freshness":  1,
+                                                                                                 "toneAndStructure":  1
+                                                                                             },
+                                                                                  "reason":  "routeTree.gen.ts 생성을 위해 check 스크립트를 build → typecheck 순서로 바로잡아 초기 세팅 재현성이 완전합니다.",
+                                                                                  "factIssues":  [
+
+                                                                                                 ],
+                                                                                  "contentHash":  "032888738a29979f",
+                                                                                  "evaluatedAt":  "2026-11-28"
+                                                                              },
+                   "skills/vibe/playbooks/fullstack-feature/index.md":  {
+                                                                            "score":  4,
+                                                                            "factCheck":  "pass",
+                                                                            "rubric":  {
+                                                                                           "factualAccuracy":  1,
+                                                                                           "clarityAndDepth":  1,
+                                                                                           "consistency":  0,
+                                                                                           "freshness":  1,
+                                                                                           "toneAndStructure":  1
+                                                                                       },
+                                                                            "reason":  "도메인 스킬 위임 순서와 통합 검증 체크리스트가 명확하나, 프레임워크 중립 공통 문서(index.md)에 React 편향 용어인 \u0027변경 훅\u0027이 섞여 있습니다.",
+                                                                            "factIssues":  [
+
+                                                                                           ],
+                                                                            "contentHash":  "0fe415ddbd43fbed",
+                                                                            "evaluatedAt":  "2026-11-28"
+                                                                        },
+                   "skills/vibe/playbooks/monorepo-setup/index.md":  {
+                                                                         "score":  5,
+                                                                         "factCheck":  "pass",
+                                                                         "rubric":  {
+                                                                                        "factualAccuracy":  1,
+                                                                                        "clarityAndDepth":  1,
+                                                                                        "consistency":  1,
+                                                                                        "freshness":  1,
+                                                                                        "toneAndStructure":  1
+                                                                                    },
+                                                                         "reason":  "단독 저장소와의 적용 전제, 단계별 도메인 플레이북 위임, 동작 확인 체크리스트가 프레임워크 중립성과 내부 링크 정합성을 지키며 간결하게 구성되었습니다.",
+                                                                         "factIssues":  [
+
+                                                                                        ],
+                                                                         "contentHash":  "ec0fe39453940077",
+                                                                         "evaluatedAt":  "2026-11-28"
+                                                                     },
+                   "skills/vibe/playbooks/new-feature-and-api/index.md":  {
+                                                                              "score":  4,
+                                                                              "factCheck":  "pass",
+                                                                              "rubric":  {
+                                                                                             "factualAccuracy":  1,
+                                                                                             "clarityAndDepth":  0,
+                                                                                             "consistency":  1,
+                                                                                             "freshness":  1,
+                                                                                             "toneAndStructure":  1
+                                                                                         },
+                                                                              "reason":  "프레임워크 중립성과 레퍼런스 연결은 깔끔하지만 5단계 체크리스트에서 단위·통합 테스트 통과를 점검하면서도 앞 단계에 컨트롤러·서비스 구현, 테스트 작성, OpenAPI 명세 갱신 절차가 빠져 있습니다.",
+                                                                              "factIssues":  [
+
+                                                                                             ],
+                                                                              "contentHash":  "61a37e0c887ca4bb",
+                                                                              "evaluatedAt":  "2026-11-28"
+                                                                          },
+                   "skills/vibe/playbooks/new-page-and-slice/angular.md":  {
+                                                                               "score":  4,
+                                                                               "factCheck":  "pass",
+                                                                               "rubric":  {
+                                                                                              "factualAccuracy":  1,
+                                                                                              "clarityAndDepth":  1,
+                                                                                              "consistency":  0,
+                                                                                              "freshness":  1,
+                                                                                              "toneAndStructure":  1
+                                                                                          },
+                                                                               "reason":  "Angular의 routes.ts 기본 내보내기와 loadChildren 절차는 사실적으로 정확하지만, 공통 플레이북과 표준 라이브러리가 요구하는 린트 검증이 빠졌고 API 파일 명명(projects.api.ts)이 Angular 코드 스타일 레퍼런스(\u003cname\u003e.ts·*Api)와 어긋납니다.",
+                                                                               "factIssues":  [
+
+                                                                                              ],
+                                                                               "contentHash":  "6ae07cd33c948e79",
+                                                                               "evaluatedAt":  "2026-11-28"
+                                                                           },
+                   "skills/vibe/playbooks/new-page-and-slice/index.md":  {
+                                                                             "score":  4,
+                                                                             "factCheck":  "pass",
+                                                                             "rubric":  {
+                                                                                            "factualAccuracy":  1,
+                                                                                            "clarityAndDepth":  1,
+                                                                                            "consistency":  0,
+                                                                                            "freshness":  1,
+                                                                                            "toneAndStructure":  1
+                                                                                        },
+                                                                             "reason":  "프레임워크 중립성과 단계·승격 기준표·체크리스트 구성은 우수하나, 본문에서 연결한 아티클 4편의 링크 제목이 변경 전 예전 제목으로 남아 실제 문서 제목과 어긋납니다.",
+                                                                             "factIssues":  [
+
+                                                                                            ],
+                                                                             "contentHash":  "88beca4f68da8613",
+                                                                             "evaluatedAt":  "2026-11-28"
+                                                                         },
+                   "skills/vibe/playbooks/new-page-and-slice/react-tanstack.md":  {
+                                                                                      "score":  4,
+                                                                                      "factCheck":  "pass",
+                                                                                      "rubric":  {
+                                                                                                     "factualAccuracy":  1,
+                                                                                                     "clarityAndDepth":  1,
+                                                                                                     "consistency":  0,
+                                                                                                     "freshness":  1,
+                                                                                                     "toneAndStructure":  1
+                                                                                                 },
+                                                                                      "reason":  "TanStack Router 파일 라우팅과 쿼리 프리로드 절차는 정확하나, 페이지 최상위 컴포넌트에 Page 접미사를 강제하는 코드 스타일 레퍼런스와 달리 ProjectsView 이름을 사용해 내부 정합성이 어긋납니다.",
+                                                                                      "factIssues":  [
+
+                                                                                                     ],
+                                                                                      "contentHash":  "cc78287d1188bca0",
+                                                                                      "evaluatedAt":  "2026-11-28"
+                                                                                  },
+                   "skills/vibe/playbooks/new-screen-ui/index.md":  {
+                                                                        "score":  4,
+                                                                        "factCheck":  "pass",
+                                                                        "rubric":  {
+                                                                                       "factualAccuracy":  1,
+                                                                                       "clarityAndDepth":  0,
+                                                                                       "consistency":  1,
+                                                                                       "freshness":  1,
+                                                                                       "toneAndStructure":  1
+                                                                                   },
+                                                                        "reason":  "새 화면 설계 시 참조할 레퍼런스 조합 순서와 링크 정합성은 정확하지만, 각 단계의 산출물 판단 기준이나 직접 확인 항목 없이 링크 안내 위주로만 구성되어 플레이북으로서 깊이가 얕습니다.",
+                                                                        "factIssues":  [
+
+                                                                                       ],
+                                                                        "contentHash":  "9bcc4a6dc8c2fc97",
+                                                                        "evaluatedAt":  "2026-11-28"
+                                                                    },
+                   "skills/vibe/playbooks/packages/index.md":  {
+                                                                   "score":  3,
+                                                                   "factCheck":  "warn",
+                                                                   "rubric":  {
+                                                                                  "factualAccuracy":  1,
+                                                                                  "clarityAndDepth":  1,
+                                                                                  "consistency":  0,
+                                                                                  "freshness":  0,
+                                                                                  "toneAndStructure":  1
+                                                                              },
+                                                                   "reason":  "레지스트리 구조·테마 CSS·`goraebap-ui.json` 갱신 절차는 실제 `build-registry.mjs` 구현과 정확히 일치하지만, 현재 규약에서 사라진 `AGENTS.md`의 `goraebap-webapp` 블록을 여전히 참조하고 있습니다.",
+                                                                   "factIssues":  [
+                                                                                      "14행에서 \u0027프로젝트 AGENTS.md의 `goraebap-webapp` 블록\u0027을 참조하지만, 현재 `AGENTS.md`와 `webapp/reference/project-agent-docs/index.md` 규약에는 `goraebap-webapp` 블록이 없고 `## 구현 기준과 프로젝트 규칙` 아래 `스택:` 항목으로 관리됩니다."
+                                                                                  ],
+                                                                   "contentHash":  "50bac6e66dc1a484",
+                                                                   "evaluatedAt":  "2026-11-28"
+                                                               },
+                   "skills/vibe/playbooks/ui-review/index.md":  {
+                                                                    "score":  4,
+                                                                    "factCheck":  "pass",
+                                                                    "rubric":  {
+                                                                                   "factualAccuracy":  1,
+                                                                                   "clarityAndDepth":  0,
+                                                                                   "consistency":  1,
+                                                                                   "freshness":  1,
+                                                                                   "toneAndStructure":  1
+                                                                               },
+                                                                    "reason":  "점검 순서와 연결된 12개 레퍼런스 매핑은 정확하고 정합적이지만, 플레이북으로서 구체적인 검증 뷰포트 폭·실행 명령·자동/수동 검증 구분 기준이 본문에 빠져 있어 재현성이 부족합니다.",
+                                                                    "factIssues":  [
+
+                                                                                   ],
+                                                                    "contentHash":  "ea1be04cca09283f",
+                                                                    "evaluatedAt":  "2026-11-28"
+                                                                }
+               }
+}
