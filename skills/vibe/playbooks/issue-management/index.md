@@ -8,6 +8,7 @@ icon: list
 - 플랫폼 계약: [이슈 트래커 규약](../../../issue-management/references/issue-tracker/index.md)
 - 라벨 어휘·매핑: [트리아지 라벨 규약](../../../issue-management/references/triage-labels/index.md)
 - 작업 단위·기록: [이슈와 작업 기록](../../../issue-management/references/issue-lifecycle/index.md)
+- Git·PR 연계: [Git 브랜치 · PR · RC 릴리스 전략](../../../lean-sdlc/references/git-and-release/index.md)
 
 ## 1. 대상과 요청 범위 확인
 
@@ -39,6 +40,6 @@ icon: list
 
 ## 5. 착수·검증·종료
 
-1. 실행을 요청받으면 명세·ADR을 먼저 읽고 [명세 · 결정기록 · 커밋 루프](../spec-and-decision/index.md)와 변경 영역의 구현 플레이북으로 이어갑니다. 실제 착수 때만 진행 표시를 바꿉니다.
+1. 실행을 요청받으면 명세·ADR을 먼저 읽고 [명세 · 결정기록 · 커밋 루프](../spec-and-decision/index.md)와 변경 영역의 구현 플레이북으로 이어갑니다. PR 기반 저장소라면 `main`에서 `feat/<번호>-<슬러그>` 또는 `fix/<번호>-<슬러그>` 브랜치를 분기하고, 실제 착수 때만 진행 표시를 바꿉니다.
 2. 수행한 일·검증 결과·미실행 검증·관련 변경 경로를 기록합니다. UI 변경이면 [UI 변경의 검증 증거](../../../issue-management/references/issue-lifecycle/index.md#ui-변경의-검증-증거)에 따라 실제 캡처를 결과 댓글에 첨부하고 재조회합니다. 사용자 확인이나 후속 조치가 남아 있으면 열린 상태로 유지합니다.
 3. 프로젝트 종료 조건과 변경 권한을 확인한 뒤 이슈를 닫고 다시 조회합니다.

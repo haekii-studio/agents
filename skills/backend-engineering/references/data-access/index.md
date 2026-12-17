@@ -62,4 +62,4 @@ icon: file
 - 쓰기 트랜잭션과 읽기 전용 트랜잭션을 명시적으로 구분해 읽기 경로의 의도를 분명히 하고(읽기 복제본 라우팅, 단일 파일 DB의 쓰기 락 선점 방지, 영속성 계층 최적화 여지 확보), 조회 도중 실수로 상태를 변경하지 않게 합니다.
 - DB 유일성 제약이나 외래키 위반 오류는 `infrastructure`·`shared` 영속성 계층에서 표준 데이터 무결성 예외로 변환해 API 계층이 `409 Conflict`로 응답할 수 있게 합니다.
 
-스택별 구현: [springboot.md](springboot.md)
+스택별 구현: [springboot.md](springboot.md) · [nestjs.md](nestjs.md)

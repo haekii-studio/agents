@@ -8,7 +8,7 @@ icon: transition
 정적 패키지 배치와 의존성 경계는 [디렉토리·패키지 구조](../directory-structure/index.md)에서 다룹니다. 이 문서는 외부 요청이 컨텍스트 내부의 **구성 요소와 계층을 어떤 순서와 책임으로 거치는지(실행 경계)**를 명세합니다.
 
 - 설계 배경: [모듈러 모놀리스에서 컨텍스트와 내부 계층 나누기](https://dev.goraebap.xyz/blog/context-and-layers)
-- 스택별 구현: [springboot.md](springboot.md)
+- 스택별 구현: [springboot.md](springboot.md) · [nestjs.md](nestjs.md)
 
 ## 계층 구성과 책임
 

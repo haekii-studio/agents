@@ -85,4 +85,4 @@ glossaryOrder: 2
 - **정의**: 도메인 계층과 애플리케이션 계층이 정의한 포트를 실제 기술(DB, 외부 API, 보안 설정 등)로 구현하는 계층입니다.
 - **스택 매핑**:
   - Spring Boot: jOOQ `Repository`·`Query` 구현체, 외부 연동·보안 설정
-  - NestJS: ORM `Repository` 구현체, 외부 어댑터 모듈
+  - NestJS: Drizzle `Repository`·`Query` 구현체, 외부 어댑터 모듈

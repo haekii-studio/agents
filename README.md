@@ -3,14 +3,14 @@
 해키 스튜디오(Haekii Studio)가 제품을 만들 때 따르는 공개 에이전트 개발 규칙 플러그인 **`build@haekiistudio`** 와 마켓플레이스 저장소입니다.  
 누구나 Claude Code · Codex · Antigravity · `npx skills` 환경에서 설치해 사용할 수 있습니다.
 
-> UI 컴포넌트·토큰·에셋·디자인 시스템 기준은 별도 공개 저장소 [haekii-studio/rebapui](https://github.com/haekii-studio/rebapui) (`@rebap-ui/*`)가 전담합니다.
+> UI 컴포넌트·토큰·에셋·디자인 시스템 기준은 별도 공개 저장소 [haekii-studio/ui](https://github.com/haekii-studio/ui) (`@haekii-studio/ui-*`, `haekii-ui` 스킬)가 전담합니다.
 
 ## 포함된 스킬 (`build@haekiistudio`)
 
 | 스킬 | 카테고리 | 역할 | 호출 정책 |
 | --- | --- | --- | --- |
 | `vibe` | 워크플로 | 최상위 제품 제작 오케스트레이터 · 전체 플레이북 (`/build:vibe`) | `conditional` |
-| `lean-sdlc` | 워크플로 | Use-Case 3.0 기능 명세(`docs/specs`) · 불변 ADR(`docs/adr`) · 결정 단위 커밋 | `conditional` |
+| `lean-sdlc` | 워크플로 | Use-Case 3.0 기능 명세(`docs/specs`) · 불변 ADR(`docs/adr`) · 커밋 · GitHub Flow · RC 릴리스 | `conditional` |
 | `issue-management` | 워크플로 | 플랫폼 무관 이슈 트래커 어댑터 · 트리아지 5역할 · 작업 기록 규약 | `conditional` |
 | `agent-context` | 워크플로 | 얇은 `AGENTS.md` · `docs/guides/` · `.agents/skills/` · 모노레포 경계 | `conditional` |
 | `frontend-engineering` | 프론트엔드 | FSD v2.1 구조 · 상태 소유권 · 라우팅 · 표준 라이브러리 기준 · 용어집 | `conditional` |
@@ -35,8 +35,8 @@ codex plugin add build@haekiistudio
 ### 범용 스킬 CLI (`npx skills`)
 ```bash
 npx skills add haekii-studio/agents
-# 디자인 시스템(rebapui)과 함께 설치 시
-npx skills add haekii-studio/rebapui --skill rebapui
+# 디자인 시스템(haekii-ui)과 함께 설치 시
+npx skills add haekii-studio/ui --skill haekii-ui
 ```
 
 ## 관리 명령 (Node.js 22+, 외부 의존성 없음)

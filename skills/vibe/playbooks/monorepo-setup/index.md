@@ -31,7 +31,7 @@ icon: workspace
 
 - 앱은 `web/apps/<app-name>/`에, 공용 UI·계약 패키지는 `web/packages/` 아래에 배치하고 워크스페이스 설정 파일(`apps/*`, `packages/*`)로 묶습니다.
 - 각 앱의 로컬 개발 서버 프록시(`/api` → `http://localhost:8080`)를 `server/` 포트와 맞춥니다.
-- 디자인 시스템을 출발점으로 채택한다면 `rebapui` 스킬과 [디자인 시스템 도입과 갱신](../packages/index.md) 플레이북을 이어서 실행합니다.
+- 디자인 시스템을 출발점으로 채택한다면 `haekii-ui` 스킬과 [디자인 시스템 도입과 갱신](../packages/index.md) 플레이북을 이어서 실행합니다.
 
 ## 4. API 계약 연결 (서버 원본 → 생성 클라이언트 타입)
 
@@ -74,7 +74,7 @@ wait
 1. 루트에 필요한 스킬을 프로젝트 스코프로 설치합니다.
    ```bash
    npx skills add haekii-studio/agents
-   npx skills add haekii-studio/rebapui --skill rebapui
+   npx skills add haekii-studio/ui --skill haekii-ui
    ```
 2. 루트 `AGENTS.md`(얇은 라우터), `CLAUDE.md`(`@AGENTS.md` 한 줄), `docs/guides/`를 세팅하고 이 저장소의 스택과 예외 규칙을 기록합니다. 경량 SDLC를 함께 쓴다면 [경량 SDLC 온보딩](../onboarding/index.md) 절차로 `docs/specs/`와 `docs/adr/`까지 함께 연결합니다.
 

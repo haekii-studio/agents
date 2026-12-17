@@ -60,4 +60,4 @@ icon: warning
 - `4xx` 클라이언트 오류와 예상된 비즈니스 예외는 `error` 레벨로 기록하지 않습니다.
 - DB 무결성 충돌(`409`)은 `warn`, 처리되지 않은 예외(`500`)는 스택 트레이스와 `traceId`를 함께 `error` 레벨로 기록합니다.
 
-스택별 구현: [springboot.md](springboot.md)
+스택별 구현: [springboot.md](springboot.md) · [nestjs.md](nestjs.md)

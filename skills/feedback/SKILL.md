@@ -6,7 +6,7 @@ description: "사용자가 명시적으로 호출했을 때만 사용합니다. 
 
 # 마켓플레이스 피드백 · 규칙 수확 (`build:feedback`)
 
-현재 프로젝트 작업을 멈추거나 원본 저장소로 이동하지 않고, 지침·워크플로 개선 신호만 빠르게 수집함(`haekii-studio/agents` GitHub Issues, 디자인 시스템·컴포넌트 피드백은 `haekii-studio/rebapui`)으로 전달합니다.
+현재 프로젝트 작업을 멈추거나 원본 저장소로 이동하지 않고, 지침·워크플로 개선 신호만 빠르게 수집함(`haekii-studio/agents` GitHub Issues, 디자인 시스템·컴포넌트 피드백은 `haekii-studio/ui`)으로 전달합니다.
 
 ## 기본 원칙
 
@@ -20,7 +20,7 @@ description: "사용자가 명시적으로 호출했을 때만 사용합니다. 
 | --- | --- | --- |
 | 지침이 틀렸거나 빌드·런타임·API와 충돌함 | `[inbox:bug]` | `haekii-studio/agents` |
 | 지침이 다루지 않는 빈틈이라 즉석에서 결정해야 함 | `[inbox:gap]` | `haekii-studio/agents` |
-| 디자인 시스템(`@rebap-ui/*`) 컴포넌트·토큰·UX 개선안이 있음 | `[inbox:design]` | `haekii-studio/rebapui` |
+| 디자인 시스템(`@haekii-studio/ui-*`) 컴포넌트·토큰·UX 개선안이 있음 | `[inbox:design]` | `haekii-studio/ui` |
 | 현재 프로젝트 `AGENTS.md`·`docs/` 규칙을 스킬 기준에 승격하고 싶음 | `[inbox:harvest]` | `haekii-studio/agents` |
 | 기존 기준보다 더 나은 패턴·네이밍·최신 방식이 보임 | `[inbox:upgrade]` | `haekii-studio/agents` |
 
@@ -54,7 +54,7 @@ EOF
 )"
 ```
 
-*(디자인 시스템 `@rebap-ui/*` 자체의 버그·누락 컴포넌트·토큰 이슈라면 대상 저장소를 `-R haekii-studio/rebapui`로 바꿉니다.)*
+*(디자인 시스템 `@haekii-studio/ui-*` 자체의 버그·누락 컴포넌트·토큰 이슈라면 대상 저장소를 `-R haekii-studio/ui`로 바꿉니다.)*
 
 3. **`gh`가 없거나 인증 실패 시 폴백**:
    - 에러로 멈추지 않고, 위 제목과 본문을 URL 인코딩한 **GitHub Issue Prefill URL**(`https://github.com/haekii-studio/agents/issues/new?title=...&body=...`)을 한 줄로 출력하고 익명화된 마크다운 초안도 함께 보여 줍니다.

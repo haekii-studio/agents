@@ -11,6 +11,7 @@ icon: rocket
 - ADR 형식 기준: [결정기록(ADR) 규약](../../../lean-sdlc/references/adr/index.md)
 - 이슈 트래커 기준: [이슈 트래커 규약](../../../issue-management/references/issue-tracker/index.md)
 - 트리아지 라벨 기준: [트리아지 라벨 규약](../../../issue-management/references/triage-labels/index.md)
+- Git·릴리스 기준: [Git 브랜치 · PR · RC 릴리스 전략](../../../lean-sdlc/references/git-and-release/index.md)
 - 이슈 단독 설정·관리: [이슈 관리와 트리아지](../issue-management/index.md)
 - 컨텍스트 배치 규약: [AGENTS.md · docs · 프로젝트 스킬 규약](../../../agent-context/references/agents-md-and-docs/index.md)
 
@@ -21,7 +22,7 @@ icon: rocket
 1. 루트에 `AGENTS.md`, `CLAUDE.md`가 있는지 확인하고, 이미 워크플로·명세·ADR·이슈 트래커 관련 구획이 있는지 읽습니다.
 2. `docs/specs/`, `docs/adr/`, `docs/guides/`, `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md`, `GLOSSARY.md` 또는 기존 명세·설계 폴더가 있는지 확인합니다.
 3. `git remote -v`와 저장소 내 이슈 스크립트(예: `scripts/gitea.mjs`), 그리고 현재 세션에서 사용 가능한 이슈 관련 MCP 도구 여부를 확인해 이슈 트래커 후보를 파악합니다.
-4. 프로젝트 성격과 스택(`package.json`, `build.gradle`, `web/`·`server/` 등)과 설치된 도메인 기준 스킬(`frontend-engineering`, `backend-engineering`, 디자인 시스템 `rebapui` 등)을 확인합니다.
+4. 프로젝트 성격과 스택(`package.json`, `build.gradle`, `web/`·`server/` 등)과 설치된 도메인 기준 스킬(`frontend-engineering`, `backend-engineering`, 디자인 시스템 `haekii-ui` 등)을 확인합니다.
 
 ## 2. 발견 사항 요약과 사용자 확인
 
@@ -35,7 +36,8 @@ icon: rocket
 | 트리아지 라벨(선택) | 기본 다섯 역할 (`docs/agents/triage-labels.md`) | 기본 다섯 라벨 · 기존 라벨 매핑 · 사용 안 함 |
 | 프로젝트 가이드 경로 | `docs/guides/` | 저장소 고유 규칙이 필요할 때 경로별 필수 읽기 표로 연결 |
 | 커밋 · 푸시 정책 | 사용자 요청 시 커밋, 미커밋 상태로 작업이 끝나면 1회 제안, 푸시는 별도 요청 | 프로젝트에 자동 커밋이나 브랜치 정책이 따로 있으면 반영 |
-| 도메인 구현 기준 (선택) | 감지된 스택과 설치된 `build` 도메인 스킬 · `rebapui` 목록 | 웹 풀스택 프로젝트가 아니면 생략 |
+| Git 브랜치 · 릴리스 전략 | GitHub Flow(`main` + 이슈 브랜치 + Squash PR) · `vX.Y.Z-rc.N` → `vX.Y.Z` 태그 릴리스 | 다수 협업·배포 저장소이면 `docs/guides/git-and-release.md`로 고정 |
+| 도메인 구현 기준 (선택) | 감지된 스택과 설치된 `build` 도메인 스킬 · `haekii-ui` 목록 | 웹 풀스택 프로젝트가 아니면 생략 |
 
 ### 이슈 트래커 선택 시 확인 사항
 
@@ -65,6 +67,7 @@ icon: rocket
 - **결정기록(ADR)**: `docs/adr/` (`NNNN-<slug>.md`) — 되돌리기 어려운 선택이나 기각한 대안을 append-only로 남깁니다. 작업 전 관련 ADR을 확인해 이미 기각한 안을 다시 제안하지 않습니다.
 - **이슈 트래커**: `<선택한 플랫폼 요약>`. 상세 명령과 규칙은 `docs/agents/issue-tracker.md`를 따릅니다.
 - **커밋 · 푸시**: 커밋은 사용자 요청 시에만 수행하며, 작업이 끝났는데 미커밋이면 명세·ADR·코드·테스트를 한 커밋으로 묶을지 1회 제안합니다. 푸시·배포는 별도로 요청받습니다.
+- **Git 브랜치 · 릴리스**: `main` 중심 GitHub Flow(이슈 브랜치 → Squash PR)와 `vX.Y.Z-rc.N` → `vX.Y.Z` 태그 릴리스를 기본으로 따릅니다. 저장소 고유 배포 채널 규칙은 `docs/guides/git-and-release.md`에 둡니다.
 ```
 
 *(작업 절차 줄은 "기준을 따른다"처럼 서술형으로 쓰면 설치된 스킬이 많은 환경에서 에이전트가 스스로 스킬을 부르지 않습니다. "먼저 스킬을 불러"처럼 해야 할 동작을 명령형으로 적습니다.)*

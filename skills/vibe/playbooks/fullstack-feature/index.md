@@ -31,7 +31,7 @@ icon: transition
 
 ## 4. 화면 UI/UX 설계와 검증 위임
 
-`rebapui` 디자인 시스템 기준과 [새 화면·리소스 UI 설계](../new-screen-ui/index.md), [화면 다듬기와 검증](../ui-review/index.md) 플레이북을 따라 화면을 마감합니다.
+`haekii-ui` 디자인 시스템 기준과 [새 화면·리소스 UI 설계](../new-screen-ui/index.md), [화면 다듬기와 검증](../ui-review/index.md) 플레이북을 따라 화면을 마감합니다.
 
 1. 앱 셸·페이지 배치·리소스 화면 패턴과 빈 상태·로딩·오류 화면을 적용합니다.
 2. 데스크톱·모바일 반응형, 라이트·다크 테마, 키보드 접근성, UI 문구를 점검합니다.

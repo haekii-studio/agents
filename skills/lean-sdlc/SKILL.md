@@ -1,6 +1,6 @@
 ---
 name: lean-sdlc
-description: "프로젝트 AGENTS.md에 경량 SDLC(docs/specs · docs/adr) 사용이 명시되어 있거나 사용자가 명시적으로 호출했을 때 사용합니다. CLI 없이 Use-Case 3.0 기능 명세, 불변 ADR, 결정 단위 커밋 루프를 제공하는 기준 스킬입니다."
+description: "프로젝트 AGENTS.md에 경량 SDLC(docs/specs · docs/adr) 사용이 명시되어 있거나 사용자가 명시적으로 호출했을 때 사용합니다. CLI 없이 Use-Case 3.0 기능 명세, 불변 ADR, 결정 단위 커밋 루프, GitHub Flow · RC/태그 릴리스 기준을 제공하는 기준 스킬입니다."
 ---
 
 # 경량 SDLC (Lean SDLC)
@@ -16,6 +16,7 @@ description: "프로젝트 AGENTS.md에 경량 SDLC(docs/specs · docs/adr) 사�
 | 무엇을 명세로 남길지, Use-Case 3.0 기반 `docs/specs/<feature>/` 구조와 작성 규칙 | [기능 명세와 설계 규약](references/spec-and-design/index.md) |
 | 언제 ADR을 쓸지, `docs/adr/NNNN-<slug>.md` 3조건과 append-only 불변 원칙 | [결정기록(ADR) 규약](references/adr/index.md) |
 | 작업 중 문서 보류, 결정 단위 1커밋, 미커밋 1회 제안과 사실 기반 완료 보고 | [작업과 커밋 루프](references/commit-loop/index.md) |
+| `main` 중심 GitHub Flow(이슈 브랜치·Squash PR)와 `vX.Y.Z-rc.N` → `vX.Y.Z` 태그 릴리스 | [Git 브랜치 · PR · RC 릴리스 전략](references/git-and-release/index.md) |
 
 이슈 트래커, 트리아지 및 작업 진행 기준은 별도 [issue-management](../issue-management/SKILL.md) 스킬이 소유합니다.
 

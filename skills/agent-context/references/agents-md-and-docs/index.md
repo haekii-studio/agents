@@ -7,7 +7,7 @@ icon: book
 
 ## 기본 원칙
 
-- **전역 워크플로 기준**은 `build` 플러그인(`vibe`, `lean-sdlc`, `agent-context`)이 소유하고, **도메인 구현 기준**은 채택한 도메인 스킬(`frontend-engineering`, `backend-engineering`, 디자인 시스템 `rebapui` 등)이 소유합니다.
+- **전역 워크플로 기준**은 `build` 플러그인(`vibe`, `lean-sdlc`, `agent-context`)이 소유하고, **도메인 구현 기준**은 채택한 도메인 스킬(`frontend-engineering`, `backend-engineering`, 디자인 시스템 `haekii-ui` 등)이 소유합니다.
 - **저장소 고유 컨텍스트**는 각 프로젝트의 루트 `AGENTS.md`(얇은 라우터), `docs/`, 그리고 필요 시 프로젝트 로컬 스킬(`.agents/skills/`)이 소유합니다.
 - 충돌 시 우선순위는 **프로젝트 컨텍스트(`AGENTS.md` · `docs/` · `.agents/skills/`) > 설치된 전역 스킬 기준 > 일반 관례**입니다.
 

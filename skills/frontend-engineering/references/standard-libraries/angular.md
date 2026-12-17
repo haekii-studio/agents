@@ -13,7 +13,7 @@ summary: Angular 프론트엔드 앱에서 영역별로 채택하는 표준 도�
 | 기반 | 빌드 · CLI | Angular CLI (`@angular/build`) | Standalone 기반 빌드 |
 | 핵심 | 라우팅 | Angular Router (`@angular/router`) | `routes.ts` + `loadChildren`, `withComponentInputBinding()`, `withViewTransitions()` |
 | 핵심 | 서버 상태 · HTTP | `HttpClient` (`withFetch()`) + Signals 기반 서버 상태 캐시 | 조회 옵션 공유, 캐시 우선 표시·무효화 |
-| 핵심 | 스타일 · UI | `@rebap-ui/styles`, `@rebap-ui/angular`, `@rebap-ui/assets` *(필요 시 Tailwind CSS v4 병행)* | 프레임워크 중립 CSS 토큰 + Angular 디렉티브 어댑터 |
+| 핵심 | 스타일 · UI | `@haekii-studio/ui`, `@haekii-studio/ui-angular` *(필요 시 Tailwind CSS v4 병행)* | 프레임워크 중립 OKLCH CSS 토큰 · 테마 · Angular 디렉티브 어댑터 |
 | 선택 | 폼 | `@angular/forms` (Reactive Forms / Signal 기반 폼) | 화면 복잡도에 따라 선택 |
 | 품질 | 포맷 · 린트 | Prettier (`prettier-plugin-tailwindcss`), ESLint (`typescript-eslint`) | 경고 없이 통과 기준 |
 | 품질 | 미사용 코드 · 타입 | Knip, `ngc -p tsconfig.app.json --noEmit` (`@angular/compiler-cli`) | Angular 템플릿(`strictTemplates`)·타입 오류 사전 검출 |

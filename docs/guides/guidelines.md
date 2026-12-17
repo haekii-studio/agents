@@ -23,7 +23,7 @@
 | `feedback` | 유틸리티 | `SKILL.md` + `agents/openai.yaml` | `explicit` | 공개 |
 | `skill-hotfix` | 유틸리티 | `SKILL.md` + `agents/openai.yaml` | `explicit` | 비공개 (`metadata.internal: true`) |
 
-> 디자인 시스템 · 컴포넌트 · UI/UX 기준은 이 저장소에 중복해 두지 않고 [haekii-studio/rebapui](https://github.com/haekii-studio/rebapui)의 `rebapui` 스킬이 단일 원천으로 관리합니다.
+> 디자인 시스템 · 컴포넌트 · UI/UX 기준은 이 저장소에 중복해 두지 않고 [haekii-studio/ui](https://github.com/haekii-studio/ui)의 `haekii-ui` 스킬이 단일 원천으로 관리합니다.
 
 ## 작성 규칙
 

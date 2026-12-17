@@ -1,11 +1,11 @@
 ---
 name: vibe
-description: "프로젝트 AGENTS.md에 build(또는 vibe) 기준 사용이 명시되어 있거나 사용자가 명시적으로 호출했을 때 사용합니다. 모든 작업 절차(playbooks)를 총괄하고 경량 SDLC·이슈 관리·에이전트 문서·도메인 기준 스킬(UI/디자인은 rebapui 연동)을 조합해 실행하는 최상위 제품 제작 오케스트레이터입니다."
+description: "프로젝트 AGENTS.md에 build(또는 vibe) 기준 사용이 명시되어 있거나 사용자가 명시적으로 호출했을 때 사용합니다. 모든 작업 절차(playbooks)를 총괄하고 경량 SDLC·이슈 관리·에이전트 문서·도메인 기준 스킬(UI/디자인은 haekii-ui 연동)을 조합해 실행하는 최상위 제품 제작 오케스트레이터입니다."
 ---
 
 # 바이브 모드 (제품 제작 오케스트레이터)
 
-모든 작업 절차(`playbooks/*`)의 유일한 앞문(Front Door)입니다. 저장소 `AGENTS.md`와 `docs/` 맥락을 먼저 읽고, 요청에 맞는 플레이북을 선택해 필요한 기준 스킬(`references/*`)과 용어집(`glossary/`), 그리고 UI/디자인 기준(`rebapui`)을 조합해 실행합니다.
+모든 작업 절차(`playbooks/*`)의 유일한 앞문(Front Door)입니다. 저장소 `AGENTS.md`와 `docs/` 맥락을 먼저 읽고, 요청에 맞는 플레이북을 선택해 필요한 기준 스킬(`references/*`)과 용어집(`glossary/`), 그리고 UI/디자인 기준(`haekii-ui`)을 조합해 실행합니다.
 
 ## 0단계: 저장소 맥락 확인과 온보딩 분기
 
@@ -25,6 +25,7 @@ description: "프로젝트 AGENTS.md에 build(또는 vibe) 기준 사용이 명�
 | 제품 기능 추가·변경 시 명세(Use-Case 3.0)·ADR 확인/갱신 및 결정 단위 커밋 루프 | [명세 · 결정기록 · 커밋 루프](playbooks/spec-and-decision/index.md) |
 | 저장소 고유 가이드·로컬 스킬을 얇은 `AGENTS.md`·`docs/`·`.agents/skills/`로 구성 | [에이전트 컨텍스트 구성](playbooks/agent-context/index.md) |
 | 이슈 트래커·라벨 설정, 이슈 작성·분할·트리아지·착수·종료 | [이슈 관리와 트리아지](playbooks/issue-management/index.md) |
+| GitHub Flow 기반 `vX.Y.Z-rc.N` 출시 후보 검증 및 정식 `vX.Y.Z` 태그 릴리스 | [RC 검증 및 태그 릴리스](playbooks/release/index.md) |
 
 ### 풀스택 · 모노레포
 
@@ -33,14 +34,14 @@ description: "프로젝트 AGENTS.md에 build(또는 vibe) 기준 사용이 명�
 | 단일 저장소에 프론트엔드(`web/`)와 백엔드(`server/`)를 묶고 OpenAPI 계약·통합 실행·CI 연결 | [모노레포 프로젝트 구성](playbooks/monorepo-setup/index.md) |
 | 백엔드 API부터 프론트엔드 상태·라우팅, 화면 UI/UX까지 한 제품 기능을 일관되게 구현 | [풀스택 기능 추가](playbooks/fullstack-feature/index.md) |
 
-### 프론트엔드 · UI(rebapui) · 백엔드
+### 프론트엔드 · UI(haekii-ui) · 백엔드
 
 | 요청 유형 | 플레이북 |
 | --- | --- |
 | 새 프론트엔드 프로젝트를 표준 구조와 검증 도구까지 갖춰 세팅 | [프론트엔드 프로젝트 구성](playbooks/frontend-setup/index.md) |
 | 새 라우트 페이지·레이아웃·슬라이스와 상태 흐름 추가 | [화면·슬라이스 추가](playbooks/new-page-and-slice/index.md) |
-| `@rebap-ui/*` 디자인 시스템 설치·테마 연결·갱신 | [디자인 시스템 도입과 갱신](playbooks/packages/index.md) |
-| 새 화면·리소스 목록/상세/생성·레이아웃 UI 설계 및 구현 (`rebapui` 연동) | [새 화면·리소스 UI 설계](playbooks/new-screen-ui/index.md) |
+| `@haekii-studio/ui-*` 디자인 시스템 설치·테마 연결·갱신 | [디자인 시스템 도입과 갱신](playbooks/packages/index.md) |
+| 새 화면·리소스 목록/상세/생성·레이아웃 UI 설계 및 구현 (`haekii-ui` 연동) | [새 화면·리소스 UI 설계](playbooks/new-screen-ui/index.md) |
 | 기존 화면의 시각 위계·문구·반응형·다크모드·접근성 점검 및 다듬기 | [화면 다듬기와 검증](playbooks/ui-review/index.md) |
 | 새 백엔드 서버를 표준 구조와 검증 도구까지 갖춰 세팅 | [백엔드 프로젝트 구성](playbooks/backend-setup/index.md) |
 | 새 백엔드 기능이나 API 엔드포인트를 컨텍스트·쓰기/읽기·계약·검증까지 구현 | [새 기능·API 추가](playbooks/new-feature-and-api/index.md) |
@@ -51,12 +52,12 @@ description: "프로젝트 AGENTS.md에 build(또는 vibe) 기준 사용이 명�
 
 | 기준 스킬 | 맡는 영역 |
 | --- | --- |
-| [lean-sdlc](../lean-sdlc/SKILL.md) | Use-Case 3.0 기능 명세(`docs/specs/`), 결정기록(`docs/adr/`), 결정 단위 커밋 루프 |
+| [lean-sdlc](../lean-sdlc/SKILL.md) | Use-Case 3.0 기능 명세(`docs/specs/`), 결정기록(`docs/adr/`), 커밋 루프, GitHub Flow · RC/태그 릴리스 전략 |
 | [issue-management](../issue-management/SKILL.md) | 플랫폼 무관 이슈 트래커 어댑터, 트리아지 5역할 매핑, 이슈 작성·분할·진행·종료 |
 | [agent-context](../agent-context/SKILL.md) | 얇은 `AGENTS.md` 라우터, `docs/guides/` vs `.agents/skills/` 분리, `npx skills` 심링크, 모노레포 루트 구조 |
 | [frontend-engineering](../frontend-engineering/SKILL.md) | FSD v2.1 구조·실행 흐름·상태·라우팅·렌더링·표준 라이브러리·코드 스타일과 프론트엔드 용어집 |
 | [backend-engineering](../backend-engineering/SKILL.md) | 컨텍스트 모듈 구조·실행 흐름·API·에러·경량 CQRS 데이터 접근·코드 스타일과 백엔드 용어집 |
-| `rebapui` ([haekii-studio/rebapui](https://github.com/haekii-studio/rebapui)) | 디자인 시스템 토큰·컴포넌트(`@rebap-ui/*`)·그림 자산(`@rebap-ui/assets`)·적응형 UI/UX 기준 *(별도 제품 스킬로 연동)* |
+| `haekii-ui` ([haekii-studio/ui](https://github.com/haekii-studio/ui)) | 디자인 시스템 토큰·컴포넌트(`@haekii-studio/ui-*`)·에셋(`/assets/*`)·적응형 UI/UX 기준 *(별도 제품 스킬로 연동)* |
 
 ## 품질 점수(`myScore`)에 따른 적용 강도
 

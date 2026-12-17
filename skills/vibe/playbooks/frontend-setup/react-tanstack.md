@@ -1,6 +1,6 @@
 ---
 title: 프로젝트 구성 (React · TanStack)
-summary: Vite · React · TanStack Router · TanStack Query · @rebap-ui/* 디자인 시스템까지 빈 프로젝트가 바로 빌드되도록 세팅하는 절차입니다.
+summary: Vite · React · TanStack Router · TanStack Query · @haekii-studio/ui-react 디자인 시스템까지 빈 프로젝트가 바로 빌드되도록 세팅하는 절차입니다.
 ---
 
 라이브러리 목록은 [표준 라이브러리](../../../frontend-engineering/references/standard-libraries/react-tanstack.md), 폴더 배치는 [디렉토리 구조](../../../frontend-engineering/references/directory-structure/react-tanstack.md), 라우팅과 데이터 조회 규칙은 [라우팅](../../../frontend-engineering/references/routing/react-tanstack.md)·[상태 관리와 데이터 흐름](../../../frontend-engineering/references/state-and-data-flow/react-tanstack.md)을 따릅니다.
@@ -11,7 +11,7 @@ summary: Vite · React · TanStack Router · TanStack Query · @rebap-ui/* 디�
 
 ```bash
 pnpm init
-pnpm add react react-dom @tanstack/react-router @tanstack/react-query @rebap-ui/styles @rebap-ui/react @rebap-ui/assets
+pnpm add react react-dom @tanstack/react-router @tanstack/react-query @haekii-studio/ui @haekii-studio/ui-react
 pnpm add -D vite @vitejs/plugin-react @tanstack/router-plugin tailwindcss @tailwindcss/vite typescript @types/react @types/react-dom @types/node eslint @eslint/js typescript-eslint eslint-plugin-react-hooks prettier prettier-plugin-tailwindcss knip
 ```
 
@@ -82,17 +82,17 @@ export default defineConfig({
 });
 ```
 
-## 3. 디자인 시스템(`@rebap-ui/*`)과 전역 스타일 연결
+## 3. 디자인 시스템(`@haekii-studio/ui-*`)과 전역 스타일 연결
 
-1. [디자인 시스템 도입과 갱신](../packages/index.md) 절차에 따라 `@rebap-ui/styles`, `@rebap-ui/react`, `@rebap-ui/assets` 의존성을 확인합니다.
-2. `src/app/styles/index.css`에 `@rebap-ui/styles`와 Tailwind CSS v4(필요 시 레이아웃 보조용)를 연결합니다.
+1. [디자인 시스템 도입과 갱신](../packages/index.md) 절차에 따라 `@haekii-studio/ui`, `@haekii-studio/ui-react` 의존성을 확인합니다.
+2. `src/app/styles/index.css`에 `@haekii-studio/ui-react/styles.css`와 Tailwind CSS v4(필요 시 레이아웃 보조용)를 연결합니다.
 
 ```css
-@import "@rebap-ui/styles";
+@import "@haekii-studio/ui-react/styles.css";
 @import "tailwindcss";
 ```
 
-3. `index.html`의 `<html>`에 `data-rbui-theme="default"`와 `data-rbui-color-scheme="light"`(또는 시스템 기본)를 선언합니다.
+3. `index.html`의 `<html>`에 `data-hkui-theme="modern"`과 `data-hkui-color-scheme="light"`(또는 시스템 기본)를 선언합니다.
 
 ## 4. 라우터 · 데이터 조회 도구 · 첫 화면 뼈대 구성
 
@@ -101,7 +101,7 @@ export default defineConfig({
 ```html
 <!-- index.html -->
 <!doctype html>
-<html lang="ko" data-rbui-theme="default">
+<html lang="ko" data-hkui-theme="modern">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -228,7 +228,7 @@ function HomePage() {
 
 ```bash
 npx skills add haekii-studio/agents --skill vibe lean-sdlc frontend-engineering
-npx skills add haekii-studio/rebapui --skill rebapui
+npx skills add haekii-studio/ui --skill haekii-ui
 ```
 
 ## 7. 동작 확인

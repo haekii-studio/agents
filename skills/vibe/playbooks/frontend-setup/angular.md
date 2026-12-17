@@ -1,6 +1,6 @@
 ---
 title: 프로젝트 구성 (Angular)
-summary: Angular Standalone · Angular Router · Signals · @rebap-ui/* 디자인 시스템까지 빈 프로젝트가 바로 빌드되도록 세팅하는 절차입니다.
+summary: Angular Standalone · Angular Router · Signals · @haekii-studio/ui-angular 디자인 시스템까지 빈 프로젝트가 바로 빌드되도록 세팅하는 절차입니다.
 ---
 
 라이브러리 목록은 [표준 라이브러리](../../../frontend-engineering/references/standard-libraries/angular.md), 폴더 배치는 [디렉토리 구조](../../../frontend-engineering/references/directory-structure/angular.md), 라우팅과 데이터 조회 규칙은 [라우팅](../../../frontend-engineering/references/routing/angular.md)·[상태 관리와 데이터 흐름](../../../frontend-engineering/references/state-and-data-flow/angular.md)을 따릅니다.
@@ -12,7 +12,7 @@ Angular CLI로 Standalone 프로젝트를 생성하고 필수 의존성을 추�
 ```bash
 pnpm dlx @angular/cli new my-app --standalone --routing --style=css --package-manager=pnpm --skip-tests
 cd my-app
-pnpm add @rebap-ui/styles @rebap-ui/angular @rebap-ui/assets tslib
+pnpm add @haekii-studio/ui @haekii-studio/ui-angular tslib
 pnpm add -D tailwindcss @tailwindcss/postcss prettier prettier-plugin-tailwindcss eslint @eslint/js typescript-eslint knip
 ```
 
@@ -58,11 +58,11 @@ pnpm add -D tailwindcss @tailwindcss/postcss prettier prettier-plugin-tailwindcs
 }
 ```
 
-2. [디자인 시스템 도입과 갱신](../packages/index.md) 절차에 따라 `@rebap-ui/styles`, `@rebap-ui/angular`, `@rebap-ui/assets` 의존성을 확인합니다.
-3. `src/styles.css`에 `@rebap-ui/styles`와 Tailwind CSS v4(필요 시 레이아웃 보조용)를 연결하고, `src/index.html`의 `<html>`에 `data-rbui-theme="default"`를 지정합니다.
+2. [디자인 시스템 도입과 갱신](../packages/index.md) 절차에 따라 `@haekii-studio/ui`, `@haekii-studio/ui-angular` 의존성을 확인합니다.
+3. `src/styles.css`에 `@haekii-studio/ui-angular/styles.css`와 Tailwind CSS v4(필요 시 레이아웃 보조용)를 연결하고, `src/index.html`의 `<html>`에 `data-hkui-theme="modern"`을 지정합니다.
 
 ```css
-@import "@rebap-ui/styles";
+@import "@haekii-studio/ui-angular/styles.css";
 @import "tailwindcss";
 ```
 
@@ -156,7 +156,7 @@ export class HomePage {}
 
 ```bash
 npx skills add haekii-studio/agents --skill vibe lean-sdlc frontend-engineering
-npx skills add haekii-studio/rebapui --skill rebapui
+npx skills add haekii-studio/ui --skill haekii-ui
 ```
 
 ## 7. 동작 확인

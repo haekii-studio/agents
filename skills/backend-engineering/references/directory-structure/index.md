@@ -7,7 +7,7 @@ icon: layouts
 
 - 설계 배경: [백엔드 패키지, 왜 계층 대신 기능으로 나누는가](https://dev.goraebap.xyz/blog/type-vs-feature-packaging), [모듈러 모놀리스에서 컨텍스트와 내부 계층 나누기](https://dev.goraebap.xyz/blog/context-and-layers)
 - 실행 경계와 흐름: [구성 요소와 실행 흐름](../components-and-flow/index.md)
-- 스택별 구현: [springboot.md](springboot.md)
+- 스택별 구현: [springboot.md](springboot.md) · [nestjs.md](nestjs.md)
 
 ## 최상위 분리
 
@@ -56,4 +56,4 @@ icon: layouts
 - `domain` 계층은 특정 프레임워크나 DB 라이브러리에 의존하지 않는 순수 코드로 유지합니다.
 - 경계 규칙은 코드 리뷰에만 맡기지 않고 자동화된 테스트 또는 린트 검사로 강제합니다.
 
-스택별 구현: [springboot.md](springboot.md)
+스택별 구현: [springboot.md](springboot.md) · [nestjs.md](nestjs.md)

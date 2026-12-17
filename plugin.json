@@ -1,9 +1,9 @@
 {
   "name": "build",
   "displayName": "Build",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "logo": "assets/logo.png",
-  "description": "제품 제작 오케스트레이터(vibe) · 경량 SDLC · 이슈 관리 · 에이전트 컨텍스트 · 풀스택(FE · BE) 구현 기준 · 피드백을 담은 해키 스튜디오 개발 플러그인 (UI/디자인은 rebapui 연동)",
+  "description": "제품 제작 오케스트레이터(vibe) · 경량 SDLC(GitHub Flow · RC 릴리스 포함) · 이슈 관리 · 에이전트 컨텍스트 · 풀스택(FE · BE) 구현 기준 · 피드백을 담은 해키 스튜디오 개발 플러그인 (UI/디자인은 haekii-ui 연동)",
   "author": {
     "name": "haekii-studio"
   },
@@ -13,8 +13,8 @@
     "url": "https://github.com/haekii-studio/agents"
   },
   "suggestedPrompts": [
-    "vibe로 이 프로젝트에 경량 SDLC(docs/specs · docs/adr) 온보딩을 진행해 줘",
-    "vibe로 새 풀스택 기능의 명세를 정리하고 백엔드·프론트엔드·UI(rebapui)까지 구현해 줘",
+    "vibe로 이 프로젝트에 경량 SDLC(docs/specs · docs/adr · GitHub Flow) 온보딩을 진행해 줘",
+    "vibe로 새 풀스택 기능의 명세를 정리하고 백엔드·프론트엔드·UI(haekii-ui)까지 구현해 줘",
     "frontend-engineering 기준으로 새 페이지와 상태 흐름을 점검해 줘"
   ]
 }

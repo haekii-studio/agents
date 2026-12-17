@@ -26,10 +26,10 @@ icon: rocket
 
 - 아직 요구사항이 없는 선택 영역 라이브러리는 미리 넣지 않습니다.
 
-## 3. 스타일과 디자인 시스템(`@rebap-ui/*`) 연결
+## 3. 스타일과 디자인 시스템(`@haekii-studio/ui-*`) 연결
 
-1. 별도 프로젝트 디자인이 없으면 [디자인 시스템 도입과 갱신](../packages/index.md) 절차와 `rebapui` 스킬에 따라 `@rebap-ui/styles`와 스택 어댑터(필요 시 `@rebap-ui/assets`)를 설치합니다.
-2. 전역 스타일 진입 파일에서 `@rebap-ui/styles` CSS(필요 시 유틸리티 CSS 병행)를 불러오고, 문서 루트에 기본 테마 속성을 연결합니다.
+1. 별도 프로젝트 디자인이 없으면 [디자인 시스템 도입과 갱신](../packages/index.md) 절차와 `haekii-ui` 스킬에 따라 `@haekii-studio/ui`와 스택 어댑터를 설치합니다.
+2. 전역 스타일 진입 파일에서 `@haekii-studio/ui/styles.css`(필요 시 유틸리티 CSS 병행)를 불러오고, 문서 루트에 기본 테마 속성을 연결합니다.
 3. 제품 전용 공용 컴포넌트는 디자인 시스템 기본 컴포넌트를 조합해 별도 폴더에 격리합니다.
 
 ## 4. 라우팅과 `pages/` 계층 연결
@@ -53,9 +53,9 @@ icon: rocket
 
 ## 7. 에이전트 지침(`build`)과 `AGENTS.md` 연결
 
-프론트엔드 단독 저장소라면(모노레포는 루트에서 한 번만 구성) 프로젝트에 필요한 스킬(`build@haekiistudio` 및 `rebapui`)을 연결하고 [에이전트 컨텍스트 구성](../agent-context/index.md) 절차에 따라 `AGENTS.md`와 `CLAUDE.md`를 세팅합니다.
+프론트엔드 단독 저장소라면(모노레포는 루트에서 한 번만 구성) 프로젝트에 필요한 스킬(`build@haekiistudio` 및 `haekii-ui`)을 연결하고 [에이전트 컨텍스트 구성](../agent-context/index.md) 절차에 따라 `AGENTS.md`와 `CLAUDE.md`를 세팅합니다.
 
-- 루트 `AGENTS.md`에 `build:vibe` 기준 사용과 프로젝트 스택, `rebapui` 디자인 시스템 사용, 예외 규칙을 명시합니다.
+- 루트 `AGENTS.md`에 `build:vibe` 기준 사용과 프로젝트 스택, `haekii-ui` 디자인 시스템 사용, 예외 규칙을 명시합니다.
 
 ## 8. 동작 확인
 

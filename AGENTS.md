@@ -1,6 +1,6 @@
 # haekii-studio/agents
 
-해키 스튜디오(Haekii Studio)의 공개 에이전트 플러그인(`build@haekiistudio`) · 루트 `skills/` 마켓플레이스 · 회귀 평가(`evals/`) 저장소입니다. 모든 지침과 문서는 한국어로 작성하며, UI·디자인 시스템 기준은 [rebapui](https://github.com/haekii-studio/rebapui)가 전담합니다. Claude Code는 `CLAUDE.md`(`@AGENTS.md` 한 줄)를 거쳐 이 파일을 읽습니다.
+해키 스튜디오(Haekii Studio)의 공개 에이전트 플러그인(`build@haekiistudio`) · 루트 `skills/` 마켓플레이스 · 회귀 평가(`evals/`) 저장소입니다. 모든 지침과 문서는 한국어로 작성하며, UI·디자인 시스템 기준은 [Haekii UI](https://github.com/haekii-studio/ui)가 전담합니다. Claude Code는 `CLAUDE.md`(`@AGENTS.md` 한 줄)를 거쳐 이 파일을 읽습니다.
 
 | 경로 | 역할 |
 | --- | --- |
