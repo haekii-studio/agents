@@ -23,8 +23,9 @@ export interface TxManager {
 ```
 
 - **쓰기 경로**: `tx.inWriteTx(() => ...)` 안에서 `domain/*Repository`를 호출합니다. PostgreSQL 제약 위반 코드(`23505` 유일성, `23503` 외래키)는 `inWriteTx` 경계에서 `BusinessException(CommonErrorCode.CONFLICT)`로 변환합니다.
-- **읽기 경로**: `tx.inReadTx(() => ...)`는 PostgreSQL `accessMode: "read only"` 트랜잭션을 열어 조회 도중 실수로 상태를 변경하지 못하게 막습니다.
-- **긴 외부 I/O 격리**: 외부 HTTP 호출, Git 클론, LLM 스트리밍은 절대 DB 트랜잭션 안에 넣지 않습니다.
+- **읽기 경로**: `tx.inReadTx(() => ...)`는 PostgreSQL `accessMode: "read only"` 트랜잭션을 열어 조회 도중 실수로 상태를 변경하지 못하게 막습니다. 이미 열린 `read only` 트랜잭션 안에서 `inWriteTx`가 중첩 호출되면 즉시 오류를 발생시켜 오용을 조기 차단합니다.
+- **긴 외부 I/O 격리**: 외부 HTTP 호출, Git 클론, 파일 디스크 저장, LLM 스트리밍은 절대 DB 트랜잭션 안에 넣지 않습니다. NestJS 코어는 공식 `@Transactional()` 데코레이터를 제공하지 않으며, 명시적 콜백(`inWriteTx`/`inReadTx`)은 외부 I/O와 DB 경계를 코드 블록으로 드러내고 순수 단위 테스트·ESLint 마찰을 없애는 기본 표준입니다.
+- **경계 테스트 강제**: `infrastructure/drizzle-*.(repository|query).ts`에서 `DRIZZLE_DB_TOKEN`을 직접 주입하지 않고 `TX_MANAGER_TOKEN`만 사용하도록 `architecture-boundary.spec.ts`로 검증합니다.
 
 ## Repository와 Query 구현 (`infrastructure/`)
 

@@ -10,7 +10,7 @@ summary: TypeScript strict · ESLint 10 · Prettier · 도메인 모델링 스�
 | **TypeScript (`tsc`)** | `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride` 타입 검증 | `tsconfig.json` | `pnpm typecheck` |
 | **Prettier** | 들여쓰기·줄바꿈·따옴표·후행 쉼표 자동 포맷 | `.prettierrc` | `pnpm exec prettier --check .` |
 | **ESLint 10** | 미사용 변수, `any` 경고, 결함 패턴 검사 | `eslint.config.mjs` | `pnpm lint` |
-| **Vitest 경계 테스트** | `domain/` 순수성, `shared/` 독립성, 타 컨텍스트 내부 import·인라인 DTO·Service 간 참조 차단 | `test/architecture-boundary.spec.ts` | `pnpm test` |
+| **Vitest 경계 테스트** | `domain/` 순수성, `shared/` 독립성, 타 컨텍스트 내부 import·인라인 DTO·Service 간 참조·`EntityData<T>`·`TxManager`·`Clock` 위반 자동 차단 | `test/architecture-boundary.spec.ts` | `pnpm test` |
 
 ### NestJS ESLint 주의사항 (`consistent-type-imports`)
 

@@ -1,6 +1,6 @@
 {
   "name": "build",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "제품 제작 오케스트레이터(vibe) · 경량 SDLC(GitHub Flow · RC 릴리스 포함) · 이슈 관리 · 에이전트 컨텍스트 · 풀스택(FE · BE) 구현 기준 · 피드백을 담은 해키 스튜디오 개발 플러그인 (UI/디자인은 haekii-ui 연동)",
   "license": "MIT",
   "author": {
