@@ -21,14 +21,30 @@ export const createAppRouter = (queryClient: QueryClient) =>
     defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
     defaultGcTime: 0,
-    defaultViewTransition: true,
     // 다음 화면 준비가 끝날 때까지 이전 화면을 유지하고,
-    // 150ms 이상 지연될 때만 RouteStage가 상단 진행 막대를 띄웁니다.
+    // 150ms 이상 지연될 때만 루트의 PageProgress가 브라우저 최상단 진행 막대를 띄웁니다.
     defaultPendingMs: Infinity,
+    // 본문 영역([data-hkui-transition-content])만 교차 페이드하고,
+    // 독립 인증 화면·동작 줄이기·열린 모달/부트 스플래시 중에는 전환을 건너뜁니다.
+    defaultViewTransition: {
+      types: ({ fromLocation, toLocation, pathChanged }) => {
+        if (!fromLocation || !pathChanged) return false;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+        if (!CSS.supports("selector(:active-view-transition-type(hkui-content))")) return false;
+        if (document.getElementById("hkui-boot-cover") || document.querySelector("dialog[open]")) {
+          return false;
+        }
+        if (fromLocation.pathname === "/login" || toLocation.pathname === "/login") return false;
+        if (document.documentElement.matches(":active-view-transition")) return false;
+        return ["hkui-content"];
+      },
+    },
     // 마스킹된 대화상자 주소를 새로고침하면 독립 대상 페이지로 엽니다.
     unmaskOnReload: true,
   });
 ```
+
+- 라우트 `loader`에서 데이터를 미리 적재할 때는 개별 요청 실패가 화면 진입 자체를 막지 않도록 `ensureQueryData`를 조용히 감싸는 헬퍼(`prefetchQuiet`)를 사용합니다.
 
 ## 2. 문서 전역 Intent Prefetch
 
@@ -78,61 +94,27 @@ export function useIntentPreload() {
 }
 ```
 
-## 3. 지연 진행 막대와 이동 중 주소
+## 3. 뷰포트 최상단 지연 진행 막대와 이동 중 주소
 
-- **진행 막대 (`RouteStage`)**: `150ms` 임계와 `300ms` 최소 유지 시간을 지키고, `aria-busy`와 `role="status"`로 접근성을 제공합니다.
+- **진행 막대 (`RouteProgressBar`)**: 본문 카드 내부가 아니라 루트 라우트(`__root.tsx`)에 `@haekii-studio/ui-react`의 `PageProgress`를 1회 마운트합니다. `PageProgress`가 `150ms` 임계·`280ms` 최소 유지·완료 스윕·부트 스플래시 중 억제·스크린 리더 `role="status"`를 내부에서 처리합니다.
 
 ```tsx
-import { useEffect, useRef, useState } from "react";
-import { Outlet, useRouterState } from "@tanstack/react-router";
+import { useRouterState } from "@tanstack/react-router";
+import { PageProgress } from "@haekii-studio/ui-react";
 
-const SHOW_AFTER_MS = 150;
-const KEEP_AT_LEAST_MS = 300;
-
-export function RouteStage() {
+export function RouteProgressBar() {
   const moving = useRouterState({
     select: (s) =>
       s.status === "pending" &&
       Boolean(s.resolvedLocation) &&
-      s.location.pathname !== s.resolvedLocation?.pathname,
+      s.location.href !== s.resolvedLocation?.href,
   });
-  const [shown, setShown] = useState(false);
-  const shownAt = useRef(0);
 
-  useEffect(() => {
-    if (moving) {
-      const timer = window.setTimeout(() => {
-        shownAt.current = Date.now();
-        setShown(true);
-      }, SHOW_AFTER_MS);
-      return () => window.clearTimeout(timer);
-    }
-    const remaining = Math.max(0, KEEP_AT_LEAST_MS - (Date.now() - shownAt.current));
-    const timer = window.setTimeout(() => setShown(false), remaining);
-    return () => window.clearTimeout(timer);
-  }, [moving]);
-
-  return (
-    <div className="relative isolate flex h-full min-h-0 flex-col" aria-busy={moving}>
-      <div
-        aria-hidden
-        data-route-progress={shown ? "" : undefined}
-        className={
-          shown
-            ? "pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-primary opacity-100 transition-opacity"
-            : "pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-primary opacity-0 transition-opacity"
-        }
-      />
-      <p className="sr-only" role="status" aria-live="polite">
-        {shown ? "다음 화면을 불러오는 중" : ""}
-      </p>
-      <div className="flex h-full min-h-0 flex-col overflow-clip">
-        <Outlet />
-      </div>
-    </div>
-  );
+  return <PageProgress active={moving} label="다음 화면을 불러오는 중입니다." />;
 }
 ```
+
+- 앱 셸 본문 래퍼에는 `data-hkui-transition-content`와 `overflow: clip`을 두고, 모바일 하단 플로팅 글래스 바에는 `data-hkui-transition-pin="bar"`(검색 원형 버튼은 `"action"`)을 붙여 본문 교차 페이드 중에도 고정되게 합니다.
 
 - **이동 중 주소 (`usePendingPathname`)**: 사이드바 선택 표시는 `usePendingPathname() ?? pathname`으로 계산해 누르는 즉시 옮기고, 페이지 헤더 경로(브레드크럼)는 확정된 `pathname`을 따릅니다.
 

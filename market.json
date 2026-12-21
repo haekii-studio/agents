@@ -13,7 +13,7 @@
   "plugin": {
     "name": "build",
     "displayName": "Build",
-    "version": "0.2.1",
+    "version": "0.3.0",
     "license": "MIT",
     "logo": "assets/logo.png",
     "category": "Development",
@@ -57,6 +57,21 @@
       "role": "모듈러 모놀리스 · 경량 CQRS 기준 · 용어집",
       "invocation": "conditional",
       "enforcePurity": true
+    },
+    "erd-to-ddd": {
+      "category": "설계",
+      "role": "미니 ERD 점진 빌드업 · DDD 바운디드 컨텍스트 · OOP 애그리거트 경계 설계",
+      "invocation": "conditional"
+    },
+    "media-pipeline": {
+      "category": "풀스택",
+      "role": "Active Storage 3계층 · sharp 지배적 색상/WebP 변형 · 캐시 인식 SmoothImage",
+      "invocation": "conditional"
+    },
+    "ui-craft": {
+      "category": "프론트엔드",
+      "role": "Haekii UI × impeccable 선순환 제작 · 시각 트리아지 · 결함 환류",
+      "invocation": "conditional"
     },
     "feedback": {
       "category": "유틸리티",

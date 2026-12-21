@@ -5,33 +5,64 @@ summary: Vite 정적 빌드, AppBootGate 스플래시 인계, preloadable 지연
 
 공통 렌더링 방식 선택과 초기 부트·지연 로딩 원칙은 [렌더링과 초기 로딩](index.md)을 따릅니다. React · TanStack 스택에서는 Vite 정적 빌드, 부트 게이트 컴포넌트, `preloadable` 래퍼로 구현합니다.
 
-## 1. 초기 진입 부트 게이트 (`AppBootGate`)
+## 1. 화이트라벨 0ms 부트 스플래시 (`transformIndexHtml` + `dismissBootCover`)
 
-`index.html`에 테마 선적용 스크립트와 인라인 스플래시 오버레이를 두고, React가 마운트된 뒤에는 `AppBootGate`가 초기 세션·권한 조회가 끝날 때까지 같은 모양의 스플래시를 이어받습니다.
+`vite.config.ts`에서 `@haekii-studio/ui/core/boot-cover`의 `createBootCoverMarkup()`과 `createBootInitScript()`를 `transformIndexHtml` (`order: "pre"`)로 삽입합니다. 오버레이(`#hkui-boot-cover`)를 `<div id="root"></div>` 바깥 형제 노드로 두면 React 마운트 시 애니메이션이 끊기지 않습니다.
 
-```tsx
-import type { ReactNode } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { sessionOptions } from "@/entities/session";
-import { BootErrorFallback, BootSplashScreen } from "@/shared/ui/boot-splash";
+```ts
+// vite.config.ts (발췌)
+import type { Plugin } from "vite";
+import { createBootCoverMarkup, createBootInitScript } from "@haekii-studio/ui/core/boot-cover";
 
-export function AppBootGate({ children }: { children: ReactNode }) {
-  const { isPending, isError, refetch } = useQuery(sessionOptions());
-
-  if (isError) {
-    return <BootErrorFallback onRetry={() => void refetch()} />;
-  }
-  return (
-    <>
-      {!isPending && children}
-      <BootSplashScreen ready={!isPending} />
-    </>
-  );
+function bootCoverPlugin(): Plugin {
+  const cover = createBootCoverMarkup();
+  const initScript = createBootInitScript({ theme: "soft" });
+  return {
+    name: "app-boot-cover",
+    transformIndexHtml: {
+      order: "pre",
+      handler(html) {
+        return html
+          .replace(
+            "</head>",
+            `<script>${initScript}</script><style id="${cover.styleId}">${cover.style}</style></head>`,
+          )
+          .replace('<div id="root"></div>', `<div id="root"></div>${cover.html}`);
+      },
+    },
+  };
 }
 ```
 
-- 인증 만료(`401`)처럼 정상적으로 비로그인 상태가 확정된 경우는 오류가 아니라 로그인 라우트로 넘깁니다. 네트워크 오류나 `5xx`처럼 초기 상태를 판단할 수 없을 때만 `BootErrorFallback`을 표시합니다.
-- `BootSplashScreen`은 `ready`가 `true`가 되어도 즉시 언마운트하지 않고 최소 표시 시간(`300ms`)을 채운 뒤 완성된 첫 화면 위에서 `700ms` 페이드아웃하고 스스로 언마운트합니다.
+React 진입점에서는 첫 라우트와 필수 데이터가 준비(`router.subscribe("onResolved")`)된 시점에 `@haekii-studio/ui/core/page-transition`의 `dismissBootCover()`를 호출해 페인트 안정(`whenDrawn`) 후 스플래시와 인라인 스타일을 정리합니다.
+
+```tsx
+import { useEffect } from "react";
+import type { AnyRouter } from "@tanstack/react-router";
+import { dismissBootCover } from "@haekii-studio/ui/core/page-transition";
+
+export function BootCoverController({ router }: { router: AnyRouter }) {
+  useEffect(() => {
+    let cancelDismiss: (() => void) | null = null;
+    const release = () => {
+      if (!cancelDismiss) cancelDismiss = dismissBootCover();
+    };
+    const unsubscribe = router.subscribe("onResolved", release);
+    if (router.state.resolvedLocation) release();
+    const safety = window.setTimeout(release, 4500);
+    return () => {
+      unsubscribe();
+      window.clearTimeout(safety);
+      cancelDismiss?.();
+    };
+  }, [router]);
+
+  return null;
+}
+```
+
+- 인증 만료(`401`)처럼 정상적으로 비로그인 상태가 확정된 경우는 `beforeLoad`에서 로그인 라우트로 리다이렉트한 뒤 `onResolved`가 발화하므로 로그인 화면 위로 자연스럽게 걷힙니다.
+- 워크스페이스 브랜딩 API가 응답하면 `{ hasCustomLogo, logoUrl, themeColor, title }`을 `localStorage`에 캐시해 재방문 0ms부터 자체 로고를 표시합니다(기본값 폴백으로는 기존 캐시를 덮지 않음).
 
 ## 2. `preloadable` 지연 로딩 래퍼
 

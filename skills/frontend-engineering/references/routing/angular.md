@@ -44,9 +44,9 @@ export const itemDetailResolver: ResolveFn<Item> = (route) => {
 };
 ```
 
-## 2. 지연 진행 막대와 이동 중 주소
+## 2. 뷰포트 최상단 지연 진행 막대와 이동 중 주소
 
-`Router.events`에서 `NavigationStart`와 종료 이벤트(`NavigationEnd`, `NavigationCancel`, `NavigationError`)를 구독해 `150ms` 임계와 `300ms` 최소 유지 시간을 구현합니다. 동시에 `pendingUrl` 시그널을 노출해 사이드바 메뉴가 응답 전에 먼저 선택 표시를 옮기도록 합니다.
+`Router.events`에서 `NavigationStart`와 종료 이벤트(`NavigationEnd`, `NavigationCancel`, `NavigationError`)를 구독해 `moving`과 `pendingUrl` 시그널을 노출합니다. `150ms` 임계와 `280ms` 최소 유지·완료 스윕은 앱 루트 컴포넌트에 배치한 `@haekii-studio/ui-angular`의 `HkuiPageProgress`가 일괄 처리합니다.
 
 ```ts
 import { DestroyRef, Injectable, inject, signal } from "@angular/core";
@@ -59,33 +59,20 @@ import {
   Router,
 } from "@angular/router";
 
-const SHOW_AFTER_MS = 150;
-const KEEP_AT_LEAST_MS = 300;
-
 @Injectable({ providedIn: "root" })
 export class RouteTransitionState {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
   readonly moving = signal(false);
-  readonly progressVisible = signal(false);
   readonly currentUrl = signal(this.router.url);
   readonly pendingUrl = signal<string | null>(null);
-
-  private showTimer: number | null = null;
-  private hideTimer: number | null = null;
-  private shownAt = 0;
 
   constructor() {
     this.router.events.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((event) => {
       if (event instanceof NavigationStart) {
-        this.clearTimers();
         this.moving.set(true);
         this.pendingUrl.set(event.url);
-        this.showTimer = window.setTimeout(() => {
-          this.shownAt = Date.now();
-          this.progressVisible.set(true);
-        }, SHOW_AFTER_MS);
         return;
       }
 
@@ -94,28 +81,25 @@ export class RouteTransitionState {
         event instanceof NavigationCancel ||
         event instanceof NavigationError
       ) {
-        this.clearTimers();
         this.moving.set(false);
         this.pendingUrl.set(null);
         if (event instanceof NavigationEnd) {
           this.currentUrl.set(event.urlAfterRedirects);
         }
-        const remaining = Math.max(0, KEEP_AT_LEAST_MS - (Date.now() - this.shownAt));
-        this.hideTimer = window.setTimeout(() => this.progressVisible.set(false), remaining);
       }
     });
-  }
-
-  private clearTimers() {
-    if (this.showTimer !== null) window.clearTimeout(this.showTimer);
-    if (this.hideTimer !== null) window.clearTimeout(this.hideTimer);
-    this.showTimer = null;
-    this.hideTimer = null;
   }
 }
 ```
 
-- 앱 셸 본문 래퍼에는 `[attr.aria-busy]="transition.moving()"`을 바인딩하고, 최상단 `2px` 진행 막대와 `role="status"` 라이브 영역을 배치합니다.
+```html
+<!-- 앱 루트 템플릿: 브라우저 뷰포트 최상단 전체 너비 -->
+<div hkuiPageProgress [active]="transition.moving()" label="다음 화면을 불러오는 중입니다."></div>
+<main data-hkui-transition-content [attr.aria-busy]="transition.moving()">
+  <router-outlet />
+</main>
+```
+
 - 사이드바 활성 경로는 Signal인 `transition.pendingUrl() ?? transition.currentUrl()`을 기준으로 계산해 `OnPush`·zoneless 환경에서도 반응성을 유지합니다.
 
 ## 3. List-Detail과 Routed Modal 패턴

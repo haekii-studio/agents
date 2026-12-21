@@ -30,7 +30,8 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-- 부트가 완료되어 루트 컴포넌트가 렌더링되면 `index.html`에 삽입해 둔 스플래시 오버레이에 페이드아웃 클래스를 부여해 최소 `0.3s` 이후 제거합니다.
+- `index.html`에는 `@haekii-studio/ui/core/boot-cover`의 `createBootCoverMarkup()`과 `createBootInitScript()`로 생성한 화이트라벨 오버레이를 `<app-root></app-root>` 바깥 형제 노드로 배치합니다.
+- 부트가 완료되어 루트 컴포넌트가 마운트(`afterNextRender`)되면 `@haekii-studio/ui/core/page-transition`의 `dismissBootCover()`를 호출해 최소 `0.3s` 유지 및 `whenDrawn()` 페인트 안정 이후 스플래시 DOM과 인라인 `<style>`을 정리합니다.
 - 초기 요청이 실패하더라도 `provideAppInitializer`가 영구 보류되거나 미처리 예외로 앱 전체가 멈추지 않게 처리하고, 오류 폴백이나 로그인 화면으로 넘깁니다.
 
 ## 2. 라우트 지연 로딩과 리졸버 사전 준비
