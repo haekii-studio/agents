@@ -12,7 +12,7 @@ description: "프로젝트 AGENTS.md에 에이전트 컨텍스트 규약 사용�
 | 주제 | 레퍼런스 |
 | --- | --- |
 | 얇은 `AGENTS.md` 라우터, `docs/guides/` vs `.agents/skills/` 분리, `npx skills` 심링크 패턴 | [AGENTS.md · docs · 프로젝트 스킬 규약](references/agents-md-and-docs/index.md) |
-| 프론트엔드(`web/`)와 백엔드(`server/`)를 단일 저장소로 묶을 때의 루트 폴더 경계 | [모노레포 디렉토리 구조](references/monorepo-structure/index.md) |
+| 클라이언트(`web/` · `client/`)와 백엔드(`server/`)를 단일 저장소로 묶을 때의 루트 폴더 경계 | [모노레포 디렉토리 구조](references/monorepo-structure/index.md) |
 
 ## 핵심 원칙
 

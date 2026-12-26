@@ -31,7 +31,7 @@ description: "프로젝트 AGENTS.md에 build(또는 vibe) 기준 사용이 명�
 
 | 요청 유형 | 플레이북 |
 | --- | --- |
-| 단일 저장소에 프론트엔드(`web/`)와 백엔드(`server/`)를 묶고 OpenAPI 계약·통합 실행·CI 연결 | [모노레포 프로젝트 구성](playbooks/monorepo-setup/index.md) |
+| 단일 저장소에 클라이언트(`web/` 또는 `client/`)와 백엔드(`server/`)를 묶고 OpenAPI 계약·통합 실행·CI 연결 | [모노레포 프로젝트 구성](playbooks/monorepo-setup/index.md) |
 | 백엔드 API부터 프론트엔드 상태·라우팅, 화면 UI/UX까지 한 제품 기능을 일관되게 구현 | [풀스택 기능 추가](playbooks/fullstack-feature/index.md) |
 
 ### 프론트엔드 · UI(haekii-ui) · 백엔드

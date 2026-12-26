@@ -22,7 +22,7 @@ icon: rocket
 1. 루트에 `AGENTS.md`, `CLAUDE.md`가 있는지 확인하고, 이미 워크플로·명세·ADR·이슈 트래커 관련 구획이 있는지 읽습니다.
 2. `docs/specs/`, `docs/adr/`, `docs/guides/`, `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md`, `GLOSSARY.md` 또는 기존 명세·설계 폴더가 있는지 확인합니다.
 3. `git remote -v`와 저장소 내 이슈 스크립트(예: `scripts/gitea.mjs`), 그리고 현재 세션에서 사용 가능한 이슈 관련 MCP 도구 여부를 확인해 이슈 트래커 후보를 파악합니다.
-4. 프로젝트 성격과 스택(`package.json`, `build.gradle`, `web/`·`server/` 등)과 설치된 도메인 기준 스킬(`frontend-engineering`, `backend-engineering`, 디자인 시스템 `haekii-ui` 등)을 확인합니다.
+4. 프로젝트 성격과 스택(`package.json`, `build.gradle`, `web/`·`client/`·`server/` 등)과 설치된 도메인 기준 스킬(`frontend-engineering`, `backend-engineering`, 디자인 시스템 `haekii-ui` 등)을 확인합니다.
 
 ## 2. 발견 사항 요약과 사용자 확인
 
