@@ -57,6 +57,7 @@ description: "프로젝트 AGENTS.md에 build(또는 vibe) 기준 사용이 명�
 | [agent-context](../agent-context/SKILL.md) | 얇은 `AGENTS.md` 라우터, `docs/guides/` vs `.agents/skills/` 분리, `npx skills` 심링크, 모노레포 루트 구조 |
 | [frontend-engineering](../frontend-engineering/SKILL.md) | FSD v2.1 구조·실행 흐름·상태·라우팅·렌더링·표준 라이브러리·코드 스타일과 프론트엔드 용어집 |
 | [backend-engineering](../backend-engineering/SKILL.md) | 컨텍스트 모듈 구조·실행 흐름·API·에러·경량 CQRS 데이터 접근·코드 스타일과 백엔드 용어집 |
+| [pwa-engineering](../pwa-engineering/SKILL.md) | 설치 경험·스탠드얼론 셸·업데이트/오프라인·웹 푸시·매니페스트/공유 PWA 기준과 용어집 |
 | `haekii-ui` ([haekii-studio/ui](https://github.com/haekii-studio/ui)) | 디자인 시스템 토큰·컴포넌트(`@haekii-studio/ui-*`)·에셋(`/assets/*`)·적응형 UI/UX 기준 *(별도 제품 스킬로 연동)* |
 
 ## 품질 점수(`myScore`)에 따른 적용 강도

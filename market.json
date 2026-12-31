@@ -13,7 +13,7 @@
   "plugin": {
     "name": "build",
     "displayName": "Build",
-    "version": "0.3.1",
+    "version": "0.4.0",
     "license": "MIT",
     "logo": "assets/logo.png",
     "category": "Development",
@@ -63,10 +63,21 @@
       "role": "미니 ERD 점진 빌드업 · DDD 바운디드 컨텍스트 · OOP 애그리거트 경계 설계",
       "invocation": "conditional"
     },
+    "visual-explainer": {
+      "category": "설계",
+      "role": "8관점 병렬 조사 · 조용한 이슈 발굴 · 대본(스토리 노트) · 클릭 드릴다운 시각화 덱",
+      "invocation": "conditional"
+    },
     "media-pipeline": {
       "category": "풀스택",
       "role": "Active Storage 3계층 · sharp 지배적 색상/WebP 변형 · 캐시 인식 SmoothImage",
       "invocation": "conditional"
+    },
+    "pwa-engineering": {
+      "category": "프론트엔드",
+      "role": "설치 경험 · 스탠드얼론 셸 · 업데이트/오프라인 · 웹 푸시 · 매니페스트/공유 PWA 기준 · 용어집",
+      "invocation": "conditional",
+      "enforcePurity": true
     },
     "feedback": {
       "category": "유틸리티",

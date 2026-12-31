@@ -16,7 +16,9 @@
 | `frontend-engineering` | 프론트엔드 | FSD v2.1 구조 · 상태 소유권 · 라우팅 · 표준 라이브러리 기준 · 용어집 | `conditional` |
 | `backend-engineering` | 백엔드 | 모듈러 모놀리스 · 경량 CQRS · API · Problem Details 오류 기준 · 용어집 | `conditional` |
 | `erd-to-ddd` | 설계 | 바닥 전제 → 3~4테이블 미니 ERD 점진 빌드업 → DDD · OOP 애그리거트 경계 확정 | `conditional` |
+| `visual-explainer` | 설계 | 8관점 병렬 조사 · 조용한 이슈 발굴 · 대본(스토리 노트) · 클릭 드릴다운 시각화 덱 | `conditional` |
 | `media-pipeline` | 풀스택 | Active Storage 3계층 · `sharp` 지배적 색상/WebP 변형 · 캐시 인식 `SmoothImage` | `conditional` |
+| `pwa-engineering` | 프론트엔드 | 설치 경험 · 스탠드얼론 셸 · 업데이트/오프라인 · 웹 푸시 · 매니페스트/공유 PWA 기준 · 용어집 | `conditional` |
 | `feedback` | 유틸리티 | 지침 오류·빈틈 제보 및 프로젝트 규칙 수확 (`/build:feedback`) | `explicit` |
 | `skill-hotfix` | 유틸리티 | 로컬 worktree 핫픽스 (비공개 · `metadata.internal: true`) | `explicit` |
 

@@ -20,6 +20,7 @@
 | `agent-context` | 워크플로 | `SKILL.md` + `references/*` | `conditional` | 공개 |
 | `frontend-engineering` | 프론트엔드 | `SKILL.md` + `references/*` + `glossary/` | `conditional` | 공개 |
 | `backend-engineering` | 백엔드 | `SKILL.md` + `references/*` + `glossary/` | `conditional` | 공개 |
+| `pwa-engineering` | 프론트엔드 | `SKILL.md` + `references/*` + `glossary/` | `conditional` | 공개 |
 | `feedback` | 유틸리티 | `SKILL.md` + `agents/openai.yaml` | `explicit` | 공개 |
 | `skill-hotfix` | 유틸리티 | `SKILL.md` + `agents/openai.yaml` | `explicit` | 비공개 (`metadata.internal: true`) |
 
