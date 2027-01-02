@@ -9,7 +9,7 @@ description: "프로젝트 AGENTS.md에 PWA 구현 기준 사용이 명시되어
 
 ## 레퍼런스
 
-- [설치 경험과 환경 분기](references/install-ux/index.md): 접속 환경 4분류 감지, 하이브리드 원클릭·안내 페이지 동선, 설치 배너 배치와 재노출 억제
+- [설치 경험과 환경 분기](references/install-ux/index.md): 접속 환경 5분류 감지(이미 설치됨 포함), 기기 전환·애니메이션 안내 페이지, 하이브리드 원클릭 동선, 컴팩트 배너 배치와 재노출 억제
 - [스탠드얼론 셸과 내비게이션](references/standalone-shell/index.md): 노치·홈바 safe-area 활성화, 상하단 시스템 바 색상 동기화, 가상 키보드 고정, 뒤로가기 3종과 터치 마감
 - [서비스 워커 업데이트와 오프라인 전략](references/update-offline/index.md): 사용자 확인 기반 플로팅 업데이트 배너, 실속형 오프라인 UX, 보안 중심 캐시 경계
 - [웹 푸시 온보딩과 알림 운영](references/web-push/index.md): iOS 비설치 상태 분기, 스탠드얼론 전용 2단계 알림 유도, 기기별 차단 복구, 알림 묶기와 배지

@@ -22,6 +22,12 @@ glossaryOrder: 3
 - **정의**: 브라우저가 설치 조건을 충족한 웹 앱에 대해 기본 설치 프롬프트를 띄우기 직전 발행하는 이벤트입니다.
 - **구분**: 기본 동작을 취소하고 전역에 보관해 두었다가 사용자가 설치 버튼을 누른 시점에 `prompt()`를 호출해 제어합니다. Safari 계열은 이 이벤트를 발행하지 않습니다.
 
+### 설치된 관련 앱 조회 (`getInstalledRelatedApps`)
+
+- **id**: `get-installed-related-apps`
+- **정의**: 일반 브라우저 탭에서 매니페스트 `related_applications` (`platform: "webapp"`)와 연결된 웹 앱이 이미 기기에 설치되어 있는지 확인하는 브라우저 API입니다.
+- **구분**: 현재 창이 독립 앱인지 판별하는 `isStandaloneMode()`와 달리, 일반 브라우저 탭 접속 시 이미 설치된 상태를 식별해 `installed_in_browser` 안내로 분기할 때 사용합니다.
+
 ### 매스커블 아이콘 (Maskable Icon)
 
 - **id**: `maskable-icon`

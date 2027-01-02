@@ -73,6 +73,7 @@ if (vv) {
 ## 5. 스탠드얼론 터치와 스크롤 마감
 
 - 루트와 독립 스크롤 패널에 `overscroll-behavior: none` 또는 `overscroll-behavior: contain`을 지정해 의도치 않은 당겨서 새로고침과 배경 스크롤 전파를 막습니다.
+- 세로 flex 화면(`h-dvh flex flex-col`)에서 상단 가로 스크롤 필터 바(`overflow-x-auto`)와 하단 목록을 함께 둘 때는 필터 바를 `shrink-0` 영역으로 분리하고 목록 컨테이너에 `flex-1 min-h-0 overflow-y-auto`를 적용해 목록이 길어져도 필터 배지가 세로로 눌리지 않게 합니다.
 - 하단 탭바, 상단 헤더, 사이드바 내비게이션, 아이콘 버튼 같은 UI 크롬에만 `user-select: none`과 `-webkit-touch-callout: none`을 적용합니다.
 - 채팅 메시지, 게시글, 입력창, 코드 블록 같은 콘텐츠 영역은 텍스트 선택과 길게 누르기 복사를 그대로 유지합니다.
 - 터치 대상은 최소 `44×44px`의 탭 영역을 확보합니다.

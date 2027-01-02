@@ -28,6 +28,9 @@ icon: share-2
   "shortcuts": [
     { "name": "받은함", "url": "/inbox" },
     { "name": "빠른 검색", "url": "/search" }
+  ],
+  "related_applications": [
+    { "platform": "webapp", "url": "https://example.com/manifest.webmanifest" }
   ]
 }
 ```
@@ -36,6 +39,7 @@ icon: share-2
 - **중복 창 방지 (`launch_handler`)**: `client_mode: "focus-existing"`을 지정해 알림·링크 재진입 시 여러 창이 열리지 않고 기존 창을 포커스합니다.
 - **아이콘 분리 (`any` · `maskable`)**: `any`와 `maskable`을 별도 항목으로 선언하고, `maskable` 아이콘은 중앙 안전 영역 안에 심볼을 배치해 원형·둥근 사각형 크롭에서 잘리지 않게 합니다.
 - **바로가기 (`shortcuts`)**: 자주 쓰는 진입점 2~4개를 선언해 홈 화면 아이콘 길게 누르기 메뉴에 노출합니다.
+- **설치 여부 감지 (`related_applications`)**: 자기 자신의 매니페스트 절대 URL을 `platform: "webapp"`으로 선언하면, Chrome Android 등에서 `navigator.getInstalledRelatedApps()`로 브라우저 탭에서도 이미 설치된 상태를 감지해 불필요한 설치 배너와 ‘미지원’ 오표시를 막을 수 있습니다.
 - **동적 브랜딩 캐시**: 서버가 워크스페이스별 매니페스트를 동적 생성할 때는 `Cache-Control: no-cache` 응답 헤더를 반환하고 서비스 워커 네비게이션 폴백에서 제외합니다.
 
 ## 2. 외부에서 공유 받기 (`share_target`)
