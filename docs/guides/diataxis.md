@@ -1,18 +1,18 @@
 # Diátaxis 기반 문서 작성과 품질 관리
 
-이 저장소의 스킬 문서는 [Diátaxis](https://diataxis.fr/) 분면과 최하위 용어집(`glossary/index.md`)으로 관리합니다.
+이 저장소의 규칙·스킬 문서는 [Diátaxis](https://diataxis.fr/) 분면과 최하위 용어집(`glossary/index.md`)으로 관리합니다.
 
-## 1. 분면 구분과 3계층 단방향 구조
+## 1. 분면 구분과 단방향 구조
 
-| 분면 | 스킬 위치 | 폴더 | 독자의 질문 | 담는 내용 | 담지 않는 내용 |
-| --- | --- | --- | --- | --- | --- |
-| How-to guides | **플레이북** (`vibe`) | `skills/vibe/playbooks/` | "이 작업을 어떤 순서로 하지?" | 목표를 이루는 실행 절차, 레퍼런스 조합 순서, 확인 체크리스트 | 긴 배경 설명, 모든 규칙 나열(→ 레퍼런스) |
-| Reference | **레퍼런스** (각 스킬) | `skills/<skill>/references/` | "규칙·구조·스펙이 뭐지?" | 정확한 사실, 구조, 허용/금지 표, 계약, 매핑 | 1인칭 경험이나 긴 논증, 작업 순서(→ 플레이북) |
-| Glossary | **용어집** (각 스킬 최하위) | `skills/<skill>/glossary/index.md` | "이 용어가 무슨 뜻이지?" | 영역별 보편 아키텍처·설계 용어의 정의, 혼동 구분, 스택 매핑 | 다른 폴더·스킬 링크, 특정 프로젝트 전용 기능 분류명 |
+| 분면 | 위치 | 독자의 질문 | 담는 내용 | 담지 않는 내용 |
+| --- | --- | --- | --- | --- |
+| Rules (제약 + How-to 체크리스트) | `rules/*.md` | "이 작업에서 꼭 지킬 규칙과 순서는 뭐지?" | 상시 제약, 짧은 실행 체크리스트, 호출할 스킬 이름 | 긴 배경 설명, 방대한 API 예시, 물리 스킬 경로 |
+| Reference | `skills/<skill>/references/` | "심화 규칙·구조·스펙이 뭐지?" | 정확한 사실, 구조, 허용/금지 표, 계약, 매핑 | 1인칭 경험이나 긴 논증, `rules/` 역참조 |
+| Glossary | `skills/<skill>/glossary/index.md` | "이 용어가 무슨 뜻이지?" | 영역별 보편 아키텍처·설계 용어의 정의, 혼동 구분, 스택 매핑 | 다른 폴더·스킬 링크, 특정 프로젝트 전용 분류명 |
 
-스킬 문서는 **3계층 단방향** 참조 원칙을 지킵니다(`scripts/market/lint.mjs` 자동 검증).
-- 최상위 `skills/vibe/playbooks/*` → 각 스킬의 `references/*`·`glossary/index.md`를 참조
-- 중간 `skills/<skill>/references/*` → 같은 스킬 또는 타 스킬의 `references/*`·`glossary/index.md`만 참조 (`playbooks/` 역참조 금지)
+문서는 **단방향** 참조 원칙을 지킵니다(`scripts/lint.mjs` 자동 검증).
+- 최상위 `rules/*.md` → 심화 내용이 필요할 때 **스킬 이름**으로만 안내 (다른 로컬 파일 링크 금지)
+- 중간 `skills/<skill>/references/*` → 같은 스킬 또는 타 스킬의 `references/*`·`glossary/index.md`만 참조 (`rules/` 역참조 금지)
 - 최하위 `skills/<skill>/glossary/index.md` → **로컬 문서 링크 0개**
 
 ## 2. 톤앤매너와 금지 표현
@@ -49,7 +49,7 @@ AI 평가는 5개 항목(각 0 또는 1점, 최소 1점~최대 5점)으로 채�
    - `factCheck: "warn"` (근거 부족한 단정·구버전 동작 혼동) → **최대 3점** 상한, `factIssues`에 주의 사항 기록.
    - `factCheck: "pass"` → 사실 오류 없음 (`factIssues: []`).
 2. **`clarityAndDepth` (명확성·실행 가능성)**: 허용/금지 경계와 단계별 재현 가능성이 명확한가.
-3. **`consistency` (내부 정합성)**: 공통(`index.md`) 중립성·스택 분리·인접 레퍼런스 및 `rebapui` 연동 정합성.
+3. **`consistency` (내부 정합성)**: 공통(`index.md`) 중립성·스택 분리·인접 레퍼런스 및 `haekii-ui` 연동 정합성.
 4. **`freshness` (최신성)**: 현재 채택 스택의 공식 권장 패턴과 어긋나거나 폐기된 API에 의존하지 않는가.
 5. **`toneAndStructure` (제목·서머리·문체)**: 직관적 제목, 메타 동사 없는 서머리, 2장의 금지 표현 준수.
 

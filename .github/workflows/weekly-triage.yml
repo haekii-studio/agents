@@ -67,7 +67,7 @@ jobs:
         if: steps.check_key.outputs.ready == 'true' && steps.inbox.outputs.count != '0'
         run: |
           set -euo pipefail
-          git config user.name "haekii-agents-bot"
+          git config user.name "haekii-handbook-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           BRANCH="chore/weekly-inbox-$(date +%Y%m%d)"
           git checkout -B "$BRANCH"
@@ -79,7 +79,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          npx -y @google/gemini-cli@0.72.1 --yolo -p "너는 haekii-studio/agents 저장소의 주간 인박스 묶음 처리 에이전트다.
+          npx -y @google/gemini-cli@0.72.1 --yolo -p "너는 haekii-studio/handbook 저장소의 주간 인박스 묶음 처리 에이전트다.
           /tmp/inbox-issues.json에 신뢰된 열린 inbox:* 이슈 목록이 담겨 있다.
 
           먼저 반드시 읽을 문서:
@@ -92,10 +92,10 @@ jobs:
           - git push나 gh pr create를 직접 실행하지 않는다.
 
           이슈 유형별 처리 원칙:
-          1. inbox:design: UI·디자인 시스템 변경은 haekii-studio/rebapui 소관이다. 코드를 수정하지 말고 이슈에 rebapui 이관 안내 댓글을 남긴 뒤 gh issue edit <번호> --add-label needs-local-design --remove-label inbox:design 으로 분리한다.
+          1. inbox:design: UI·디자인 시스템 변경은 haekii-studio/ui 소관이다. 코드를 수정하지 말고 이슈에 haekii-studio/ui 이관 안내 댓글을 남긴 뒤 gh issue edit <번호> --add-label needs-local-design --remove-label inbox:design 으로 분리한다.
           2. inbox:bug, inbox:gap, inbox:harvest, inbox:upgrade, inbox:audit:
-             - skills/ 문서를 Diátaxis와 중립성·3계층 단방향 규칙에 맞게 수정한다.
-             - 루트에서 node scripts/market/sync-manifests.mjs && node scripts/market/lint.mjs --skip-cli 를 실행해 매니페스트와 정적 린트를 통과시킨다.
+             - rules/ 및 skills/ 문서를 Diátaxis와 중립성·단방향 규칙에 맞게 수정한다.
+             - 루트에서 node scripts/lint.mjs 를 실행해 정적 린트를 통과시킨다.
           3. 변경 사항을 현재 브랜치에 커밋하고, 한국어 PR 요약 본문을 /tmp/weekly-pr-body.md에 저장한다(처리한 이슈 번호마다 Closes #<번호> 포함)."
 
       - name: Enforce guardrail, verify lint, push branch, and open/update Draft PR
@@ -122,8 +122,7 @@ jobs:
             exit 0
           fi
 
-          node scripts/market/sync-manifests.mjs --check
-          node scripts/market/lint.mjs --skip-cli
+          node scripts/lint.mjs
 
           AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git -c http.extraHeader="Authorization: Basic $AUTH" push --force-with-lease origin "HEAD:$BRANCH"
@@ -189,7 +188,7 @@ jobs:
           git -c http.extraHeader="Authorization: Basic $AUTH" fetch origin "$HEAD_REF"
           git checkout -B "$HEAD_REF" "origin/$HEAD_REF"
           printf '%s\n' "$COMMENT_BODY" > /tmp/pr-comment.txt
-          git config user.name "haekii-agents-bot"
+          git config user.name "haekii-handbook-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Apply revision via Gemini CLI
@@ -203,7 +202,7 @@ jobs:
           1. /tmp/pr-comment.txt와 AGENTS.md, docs/guides/guidelines.md, docs/guides/diataxis.md를 읽는다.
           2. 요청된 수정만 반영한다. .github/와 LICENSE 파일은 절대 수정하지 않는다.
           3. git push는 실행하지 않는다.
-          4. skills/나 market.json을 수정했으면 루트에서 node scripts/market/sync-manifests.mjs && node scripts/market/lint.mjs --skip-cli 를 실행한다.
+          4. rules/ 또는 skills/를 수정했으면 루트에서 node scripts/lint.mjs 를 실행한다.
           5. 현재 PR 브랜치에 커밋하고, 반영 요약을 /tmp/pr-reply.md에 한국어로 적는다."
 
       - name: Enforce guardrail, push revision, and reply on PR
@@ -226,8 +225,7 @@ jobs:
             git commit -m "fix(inbox): PR #${PR_NUMBER} 리뷰 지시 반영"
           fi
 
-          node scripts/market/sync-manifests.mjs --check
-          node scripts/market/lint.mjs --skip-cli
+          node scripts/lint.mjs
 
           AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git -c http.extraHeader="Authorization: Basic $AUTH" push origin "HEAD:$HEAD_REF"

@@ -1,35 +1,30 @@
-# haekii-studio/agents
+# haekii-studio/handbook
 
-해키 스튜디오(Haekii Studio)의 공개 에이전트 플러그인(`build@haekiistudio`) · 루트 `skills/` 마켓플레이스 · 회귀 평가(`evals/`) 저장소입니다. 모든 지침과 문서는 한국어로 작성하며, UI·디자인 시스템 기준은 [Haekii UI](https://github.com/haekii-studio/ui)가 전담합니다. Claude Code는 `CLAUDE.md`(`@AGENTS.md` 한 줄)를 거쳐 이 파일을 읽습니다.
+해키 스튜디오(Haekii Studio)의 공개 개발 규칙(`rules/`) · 온디맨드 에이전트 스킬(`skills/`) · 회귀 평가(`evals/`) 핸드북 저장소입니다. 모든 지침과 문서는 한국어로 작성하며, UI·디자인 시스템 기준은 [Haekii UI](https://github.com/haekii-studio/ui)가 전담합니다. Claude Code는 `CLAUDE.md`(`@AGENTS.md` 한 줄)를 거쳐 이 파일을 읽습니다.
 
 | 경로 | 역할 |
 | --- | --- |
-| `skills/<skill>/` | 제로-빌드 유니버설 스킬 단일 원본 (`vibe/playbooks/*`, `<skill>/references/*`, `<skill>/glossary/index.md`) |
-| `evals/` | 스킬 회귀 평가(`claude plugin eval`) 케이스 |
-| `scripts/market/` | 공통 마켓 엔진 (`sync-manifests.mjs`, `lint.mjs`, `check-links.mjs`, `sync-local.mjs`) |
-| `market.json` · `plugin.json` | 마켓 메타(`@haekiistudio`) · 공개 플러그인(`build`) · 스킬별 호출 정책(`conditional`/`explicit`) · `internal` 설정 |
-| `docs/guides/` | 이 저장소 고유의 작업 가이드 (아래 표에서 필수 확인) |
+| `rules/*.md` | 플랫 1층 개발 규칙 (상시 제약 + 일상 작업 체크리스트, 9종) |
+| `skills/<skill>/` | 온디맨드 심화 레퍼런스 · 다단계 절차 · 명시 호출 유틸리티 (10종) |
+| `evals/` | 규칙·스킬 회귀 평가 케이스 (4종) |
+| `scripts/` | 정적 린트(`lint.mjs`) · 링크 점검(`check-links.mjs`) · 감사(`audit-l1.mjs`, `quality-audit.mjs`) |
+| `docs/guides/` | 이 저장소 고유의 작성·품질 관리 기준 |
 
-## 프로젝트 가이드 (작업 전 필수 읽기)
+## 작업별 규칙 (해당하는 문서 1~2개만 읽기)
 
-아래 경로·작업을 수정하기 전에 해당하는 가이드를 **반드시 먼저 읽습니다**.
+- **규칙·스킬 작성, 플랫 `rules/` 제약, 단방향·린트 기준**: `docs/guides/guidelines.md` — 폴더·frontmatter·참조 원칙
+- **Diátaxis 분면, 품질 점수(1~5), AI 사실 검증 루브릭**: `docs/guides/diataxis.md` — 문체·중립성·하드캡 기준
 
-| 대상 경로 · 작업 | 먼저 읽을 문서 |
-| --- | --- |
-| `skills/` 스킬 작성 · 3계층 단방향 · `scripts/market/` 동기화·린트 | `docs/guides/guidelines.md` |
-| Diátaxis 분면 · 품질 점수(1~5) · AI 사실 검증 루브릭 | `docs/guides/diataxis.md` |
+## 불변 원칙
 
-## 워크플로 (경량 SDLC)
+- **플랫 `rules/` 유지**: `rules/` 아래 하위 디렉터리를 만들지 않으며, 규칙 본문은 물리 스킬 경로 대신 스킬 이름으로만 참조합니다.
+- **공개 저장소 청결성**: 사내 비공개 정보·회사 전용 주소·시크릿·로컬 절대 경로는 넣지 않습니다. 사내 전용 정보는 Fellow 지식베이스에서 관리합니다.
+- **이슈 트래커**: GitHub Issues (`haekii-studio/handbook`).
+- **커밋 · 푸시**: 커밋은 사용자 요청 시에만 수행하며, 푸시·배포는 별도로 요청받습니다.
 
-- **작업 절차**: 이 저장소의 모든 요청은 답하거나 도구를 쓰기 전에 먼저 `build:vibe` 스킬을 불러 그 절차를 따릅니다(이미 이 대화에서 불렀으면 생략). `lean-sdlc`·`issue-management`·`agent-context` 기준도 함께 따르며, 프로젝트 규칙이 다르면 프로젝트 규칙을 우선합니다.
-- **기능 명세 · 설계**: `docs/specs/<feature>/` (`spec.md`, `design.md`) — 필요 시 Use-Case 3.0 형식으로 Lazy 생성합니다.
-- **결정기록(ADR)**: `docs/adr/` (`NNNN-<slug>.md`) — 되돌리기 어려운 선택이나 기각한 대안을 append-only로 남깁니다.
-- **이슈 트래커**: GitHub Issues (`haekii-studio/agents`).
-- **커밋 · 푸시**: 커밋은 사용자 요청 시에만 수행하며, 작업이 끝났는데 미커밋이면 명세·ADR·스킬·검증을 한 커밋으로 묶을지 1회 제안합니다. 푸시·배포·전역 설치는 별도로 요청받습니다.
+## 검증 명령
 
-## 실행과 검증 원칙
-
-- **매니페스트 동기화**: `node scripts/market/sync-manifests.mjs`
-- **전체 정적 검사**: `node scripts/market/lint.mjs` (CI는 `--skip-cli`)
-- **로컬 3종 동기화**: `node scripts/market/sync-local.mjs --local`
-- **공개 저장소 원칙**: 사내 비공개 온톨로지·회사 전용 주소·시크릿·로컬 절대 경로는 넣지 않습니다. 사내 전용 정보는 비공개 허브(`haekii-studio/hq`)가 관리하며, `hq`가 이 공개 저장소를 단방향으로 수집합니다.
+- **통합 정적 린트**: `node scripts/lint.mjs`
+- **L1 정적 감사(오프라인)**: `node scripts/audit-l1.mjs --skip-links`
+- **고정 커밋 링크 점검**: `node scripts/check-links.mjs`
+- **품질 점수 현황**: `node scripts/quality-audit.mjs`

@@ -1,12 +1,12 @@
 ---
 disable-model-invocation: true
 name: feedback
-description: "사용자가 명시적으로 호출했을 때만 사용합니다. 다른 프로젝트에서 해키 스튜디오 개발 플러그인(build@haekiistudio) 스킬을 쓰다 발견한 지침 오류·빈틈·더 나은 패턴을 작업 흐름을 끊지 않고 이슈로 남기거나(기본), 현재 프로젝트의 AGENTS.md·docs 규칙 중 범용 승격 후보를 수확(harvest)할 때 사용합니다."
+description: "사용자가 명시적으로 호출했을 때만 사용합니다. 다른 프로젝트에서 haekii-studio/handbook 규칙·스킬을 쓰다 발견한 지침 오류·빈틈·더 나은 패턴을 작업 흐름을 끊지 않고 이슈로 남기거나(기본), 현재 프로젝트의 AGENTS.md·docs/rules 규칙 중 범용 승격 후보를 수확(harvest)할 때 사용합니다."
 ---
 
-# 마켓플레이스 피드백 · 규칙 수확 (`build:feedback`)
+# 핸드북 피드백 · 규칙 수확 (`feedback`)
 
-현재 프로젝트 작업을 멈추거나 원본 저장소로 이동하지 않고, 지침·워크플로 개선 신호만 빠르게 수집함(`haekii-studio/agents` GitHub Issues, 디자인 시스템·컴포넌트 피드백은 `haekii-studio/ui`)으로 전달합니다.
+현재 프로젝트 작업을 멈추거나 원본 저장소로 이동하지 않고, 지침·워크플로 개선 신호만 빠르게 수집함(`haekii-studio/handbook` GitHub Issues, 디자인 시스템·컴포넌트 피드백은 `haekii-studio/ui`)으로 전달합니다.
 
 ## 기본 원칙
 
@@ -18,11 +18,11 @@ description: "사용자가 명시적으로 호출했을 때만 사용합니다. 
 
 | 상황 | 제목 태그 | 기본 대상 저장소 |
 | --- | --- | --- |
-| 지침이 틀렸거나 빌드·런타임·API와 충돌함 | `[inbox:bug]` | `haekii-studio/agents` |
-| 지침이 다루지 않는 빈틈이라 즉석에서 결정해야 함 | `[inbox:gap]` | `haekii-studio/agents` |
+| 지침이 틀렸거나 빌드·런타임·API와 충돌함 | `[inbox:bug]` | `haekii-studio/handbook` |
+| 지침이 다루지 않는 빈틈이라 즉석에서 결정해야 함 | `[inbox:gap]` | `haekii-studio/handbook` |
 | 디자인 시스템(`@haekii-studio/ui-*`) 컴포넌트·토큰·UX 개선안이 있음 | `[inbox:design]` | `haekii-studio/ui` |
-| 현재 프로젝트 `AGENTS.md`·`docs/` 규칙을 스킬 기준에 승격하고 싶음 | `[inbox:harvest]` | `haekii-studio/agents` |
-| 기존 기준보다 더 나은 패턴·네이밍·최신 방식이 보임 | `[inbox:upgrade]` | `haekii-studio/agents` |
+| 현재 프로젝트 `AGENTS.md`·`docs/rules/` 규칙을 핸드북에 승격하고 싶음 | `[inbox:harvest]` | `haekii-studio/handbook` |
+| 기존 기준보다 더 나은 패턴·네이밍·최신 방식이 보임 | `[inbox:upgrade]` | `haekii-studio/handbook` |
 
 ## 모드 1: 즉시 피드백 투척 (기본)
 
@@ -32,13 +32,13 @@ description: "사용자가 명시적으로 호출했을 때만 사용합니다. 
 2. 먼저 `gh` CLI 인증 여부를 확인하고 가능하면 `--label` 없이 아래 명령으로 이슈를 생성합니다.
 
 ```bash
-gh issue create -R haekii-studio/agents \
+gh issue create -R haekii-studio/handbook \
   --title "[inbox:<bug|gap|upgrade>][<영역>] 한 줄 요약" \
   --body "$(cat <<'EOF'
-## 관련 스킬
-- 스킬: `<예: frontend-engineering>`
-- 추정 경로: `<예: skills/frontend-engineering/references/routing/index.md>`
-- 영향 범위: `<공통 기준 | 스택 구현 | 플레이북 | 디자인 시스템>`
+## 관련 규칙 · 스킬
+- 대상: `<예: frontend-react | backend-engineering>`
+- 추정 경로: `<예: rules/frontend-react.md 또는 skills/frontend-engineering/references/routing/index.md>`
+- 영향 범위: `<공통 규칙 | 스택 규칙 | 심화 레퍼런스 | 프로젝트 세팅 | 디자인 시스템>`
 
 ## 시도한 것 / 기대한 것 / 실제 결과
 - 시도: <무엇을 하려 했는지>
@@ -57,7 +57,7 @@ EOF
 *(디자인 시스템 `@haekii-studio/ui-*` 자체의 버그·누락 컴포넌트·토큰 이슈라면 대상 저장소를 `-R haekii-studio/ui`로 바꿉니다.)*
 
 3. **`gh`가 없거나 인증 실패 시 폴백**:
-   - 에러로 멈추지 않고, 위 제목과 본문을 URL 인코딩한 **GitHub Issue Prefill URL**(`https://github.com/haekii-studio/agents/issues/new?title=...&body=...`)을 한 줄로 출력하고 익명화된 마크다운 초안도 함께 보여 줍니다.
+   - 에러로 멈추지 않고, 위 제목과 본문을 URL 인코딩한 **GitHub Issue Prefill URL**(`https://github.com/haekii-studio/handbook/issues/new?title=...&body=...`)을 한 줄로 출력하고 익명화된 마크다운 초안도 함께 보여 줍니다.
 4. 생성된 이슈 URL(또는 Prefill 링크)만 간결히 알리고 원래 작업으로 복귀합니다.
 
 ## 모드 2: 프로젝트 규칙 수확 (`harvest`)

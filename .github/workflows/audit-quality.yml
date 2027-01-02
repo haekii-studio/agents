@@ -1,4 +1,4 @@
-# 주간 AI 문서 품질 · 사실 검증 감사: 변경되었거나 90일 경과한 스킬 문서를 증분 채점하고 Draft PR을 생성한다.
+# 주간 AI 문서 품질 · 사실 검증 감사: 변경되었거나 90일 경과한 규칙·스킬 문서를 증분 채점하고 Draft PR을 생성한다.
 # 가드레일: docs/quality-scores.json 외 파일 수정 금지, 푸시·PR은 AI 단계가 아닌 후속 검증 단계가 수행한다.
 name: Weekly AI Quality & Fact Audit
 on:
@@ -11,7 +11,7 @@ on:
         required: false
         default: "10"
       target_path:
-        description: "특정 skills/ 하위 경로만 평가할 때 지정 (예: skills/vibe/)"
+        description: "특정 rules/ 또는 skills/ 하위 경로만 평가할 때 지정 (예: rules/ 또는 skills/backend-engineering/)"
         required: false
         default: ""
 
@@ -73,7 +73,7 @@ jobs:
         if: steps.check_key.outputs.ready == 'true' && steps.pending.outputs.count != '0'
         run: |
           set -euo pipefail
-          git config user.name "haekii-agents-bot"
+          git config user.name "haekii-handbook-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           BRANCH="chore/quality-audit-$(date +%Y%m%d)"
           git checkout -B "$BRANCH"
@@ -85,7 +85,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          npx -y @google/gemini-cli@0.72.1 --yolo -p "너는 haekii-studio/agents 저장소의 문서 품질 및 사실 검증 에이전트다.
+          npx -y @google/gemini-cli@0.72.1 --yolo -p "너는 haekii-studio/handbook 저장소의 문서 품질 및 사실 검증 에이전트다.
           /tmp/quality-pending.json의 pendingAi 배열에 이번 회차 평가 대상 문서 목록(path, contentPath, quadrant, contentHash)이 들어 있다.
 
           먼저 반드시 읽을 문서:
@@ -94,7 +94,7 @@ jobs:
           - docs/quality-scores.json
 
           절대 금지 가드레일:
-          - 오직 docs/quality-scores.json만 수정한다. skills/, .github/workflows/, scripts/ 등은 절대 수정하지 않는다.
+          - 오직 docs/quality-scores.json만 수정한다. rules/, skills/, .github/workflows/, scripts/ 등은 절대 수정하지 않는다.
           - git push나 gh pr create를 직접 실행하지 않는다.
 
           평가 절차:

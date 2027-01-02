@@ -21,7 +21,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const CONTENT_ROOTS = [path.join(REPO_ROOT, "skills")];
+const CONTENT_ROOTS = [path.join(REPO_ROOT, "rules"), path.join(REPO_ROOT, "skills")];
 const AI_SCORES_PATH = path.join(REPO_ROOT, "docs", "quality-scores.json");
 
 const argv = process.argv.slice(2);
@@ -84,7 +84,7 @@ function computeContentHash(meta, body) {
 }
 
 function detectQuadrant(contentRel) {
-  if (contentRel.includes("/playbooks/")) return "playbooks";
+  if (contentRel.startsWith("rules/")) return "rules";
   if (contentRel.includes("/references/")) return "reference";
   return "other";
 }

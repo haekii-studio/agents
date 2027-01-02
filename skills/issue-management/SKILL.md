@@ -1,6 +1,6 @@
 ---
 name: issue-management
-description: "프로젝트 AGENTS.md에 Build 이슈 관리 규약 사용이 명시되어 있거나 사용자가 명시적으로 호출했을 때 사용합니다. 이슈 트래커 설정, 라벨 구성, 트리아지, 이슈 작성·분할·진행·종료를 다룹니다. 저장소별 어댑터와 역할-라벨 매핑을 읽어 GitHub·Gitea·GitLab·MCP·로컬 이슈를 같은 기준으로 다룹니다."
+description: "이슈 트래커 설정, 라벨 구성, 트리아지, 이슈 작성·분할·진행·종료 절차를 다룹니다. 저장소별 어댑터와 역할-라벨 매핑을 읽어 GitHub·Gitea·GitLab·MCP·로컬 이슈를 같은 기준으로 다룹니다."
 ---
 
 # 이슈 관리
@@ -13,8 +13,9 @@ description: "프로젝트 AGENTS.md에 Build 이슈 관리 규약 사용이 명
 
 | 필요한 기준 | 레퍼런스 |
 | --- | --- |
+| 대상 확인, 초기 설정, 작성·분할, 트리아지, 착수·검증·종료 | [이슈 관리 워크플로](references/workflow/index.md) |
 | 트래커 선택, 연결 검증, 플랫폼별 명령 | [이슈 트래커 규약](references/issue-tracker/index.md) |
 | 기본 트리아지 5역할, 라벨 매핑과 추가 라벨 | [트리아지 라벨 규약](references/triage-labels/index.md) |
 | 작성·작업 분할·진행·종료 기준 | [이슈와 작업 기록](references/issue-lifecycle/index.md) |
 
-실행 순서는 `vibe`의 [이슈 관리 플레이북](../vibe/playbooks/issue-management/index.md)을 따릅니다. 기능 구현을 포함하는 이슈는 관련 명세·ADR을 확인한 뒤 해당 개발 플레이북으로 이어갑니다.
+기능 구현을 포함하는 이슈는 관련 명세·ADR(`spec-and-adr` 규칙)을 확인한 뒤 해당 스택 규칙으로 이어갑니다.

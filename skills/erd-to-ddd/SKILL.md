@@ -89,6 +89,6 @@ description: "프로젝트 AGENTS.md에 erd-to-ddd 사용이 명시되어 있거
 2. 단계별로 **어느 DB의 어느 테이블에 어떤 행이 `INSERT` / `UPDATE` 되는지** 추적합니다.
 3. 빠진 테이블, 끊긴 참조, 모호한 소유권이 없는지 확인합니다.
 4. 사용자가 합의를 마치면 필요에 따라 아래 산출물로 이어갑니다.
-   - 아키텍처 결정 기록: `docs/adr/NNNN-<slug>.md` ([lean-sdlc](../lean-sdlc/SKILL.md))
-   - 기능 명세·설계: `docs/specs/<feature>/{spec,design}.md` ([lean-sdlc](../lean-sdlc/SKILL.md))
+   - 아키텍처 결정 기록: `docs/adr/NNNN-<slug>.md` (`spec-and-adr` 규칙)
+   - 기능 명세·설계: `docs/specs/<feature>/{spec,design}.md` (`spec-and-adr` 규칙)
    - 실제 SQL 마이그레이션 및 백엔드 도메인 모델 ([backend-engineering](../backend-engineering/SKILL.md))

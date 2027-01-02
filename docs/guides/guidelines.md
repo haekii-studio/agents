@@ -1,47 +1,43 @@
-# 스킬 작성과 마켓 엔진 (`skills/`, `scripts/market/`)
+# 규칙·스킬 작성 기준 (`rules/`, `skills/`, `scripts/`)
 
-## 단일 원본 (`skills/<skill>/`)과 3계층 단방향 구조
+## 플랫 `rules/` + 온디맨드 `skills/` 단방향 구조
 
-모든 스킬의 유일한 원본은 루트 `skills/<skill>/SKILL.md`이며, 저장소 루트 자체가 공개 플러그인(`build@haekiistudio`)과 `@haekiistudio` 마켓플레이스로 동작합니다.
+플러그인 래퍼 없이 모든 도구가 공통으로 소비하는 순수 마크다운 2축 구조를 유지합니다.
 
 ```text
-최상위: skills/vibe/playbooks/*              ← 모든 작업 절차·조합 (references · glossary 참조 가능)
+최상위: rules/*.md                           ← 플랫 1층 · 상시 제약 + 일상 체크리스트 (스킬 이름으로만 참조)
    ▼
-중간:   skills/<skill>/references/*          ← 도메인 규칙·구조·스펙 (playbooks 역참조 금지)
+중간:   skills/<skill>/references/*          ← 온디맨드 심화 레퍼런스 · 다단계 절차 (rules/ 역참조 금지)
    ▼
 최하위: skills/<skill>/glossary/index.md     ← 도메인 용어 계약 (어떠한 로컬 링크도 금지)
 ```
 
-| 스킬 | 카테고리 | 구성 | 호출 정책 | 공개 여부 |
-| --- | --- | --- | --- | --- |
-| `vibe` | 워크플로 | `SKILL.md` + `playbooks/*` | `conditional` | 공개 |
-| `lean-sdlc` | 워크플로 | `SKILL.md` + `references/*` | `conditional` | 공개 |
-| `issue-management` | 워크플로 | `SKILL.md` + `references/*` | `conditional` | 공개 |
-| `agent-context` | 워크플로 | `SKILL.md` + `references/*` | `conditional` | 공개 |
-| `frontend-engineering` | 프론트엔드 | `SKILL.md` + `references/*` + `glossary/` | `conditional` | 공개 |
-| `backend-engineering` | 백엔드 | `SKILL.md` + `references/*` + `glossary/` | `conditional` | 공개 |
-| `pwa-engineering` | 프론트엔드 | `SKILL.md` + `references/*` + `glossary/` | `conditional` | 공개 |
-| `feedback` | 유틸리티 | `SKILL.md` + `agents/openai.yaml` | `explicit` | 공개 |
-| `skill-hotfix` | 유틸리티 | `SKILL.md` + `agents/openai.yaml` | `explicit` | 비공개 (`metadata.internal: true`) |
+## 규칙 작성 원칙 (`rules/*.md`)
 
-> 디자인 시스템 · 컴포넌트 · UI/UX 기준은 이 저장소에 중복해 두지 않고 [haekii-studio/ui](https://github.com/haekii-studio/ui)의 `haekii-ui` 스킬이 단일 원천으로 관리합니다.
+- **플랫 1층**: `rules/` 아래에 하위 디렉터리를 만들지 않습니다.
+- **필수 frontmatter**: `name`(파일 슬러그와 동일), `description`(언제 읽어야 하는지 1문장), `tags`(비어 있지 않은 배열).
+- **분량 제한**: 각 파일 **250줄 미만**으로 자기 완결형을 유지합니다.
+- **스킬 이름 참조**: 본문에 `.agents/skills/...`, `skills/...` 같은 물리 경로를 쓰지 않고 `` `backend-engineering` 스킬 ``처럼 이름으로만 참조합니다.
+- **체이닝 금지**: 다른 `rules/*.md`로 가는 로컬 링크를 두지 않습니다.
 
-## 작성 규칙
+## 스킬 작성 원칙 (`skills/<skill>/`)
 
-- **유니버설 매니페스트**: `market.json`을 단일 원본으로 삼아 `node scripts/market/sync-manifests.mjs`가 루트 `plugin.json`(Antigravity), `.claude-plugin/plugin.json`(공개 스킬 명시 배열), `.codex-plugin/plugin.json`, 루트 마켓플레이스 파일, 명시 호출 스킬의 `agents/openai.yaml`을 자동 생성합니다.
-- **스킬 단위 호출 정책 (`market.json`)**:
-  - `conditional`: 런타임 하드 잠금을 두지 않고 `SKILL.md` `description`에 `AGENTS.md` 조건부 자동 트리거와 명시 호출 안내를 함께 적습니다.
-  - `explicit`: `disable-model-invocation: true`, Antigravity 명시 호출 안내, `agents/openai.yaml` 3중 잠금을 유지합니다.
-- **비공개 로컬 스킬 차단**: `skill-hotfix`처럼 로컬 개발 환경에서만 쓰는 유틸리티도 `skills/`에 함께 두되, ① `SKILL.md` frontmatter `metadata: { internal: true }` (`npx skills` 공식 숨김), ② `.claude-plugin/plugin.json` `skills` 배열 제외, ③ `explicit` 3중 잠금으로 외부 노출을 차단합니다.
-- **순수 마크다운 · 3계층 단방향 원칙**: `playbooks/`는 `vibe`에만 두고, `references/`는 `playbooks/`를 역참조하지 않으며, 최하위 `glossary/`는 어떠한 로컬 링크도 갖지 않습니다.
-- **기밀 금지**: 특정 회사·사내 업무 데이터·비공개 주소·로컬 절대 경로는 넣지 않습니다. 공개 오픈소스 예시는 40자리 고정 커밋 주소를 사용합니다.
+- **필수 frontmatter**: `name`(폴더명과 동일, 64자 이하), `description`(자동 발동 트리거 상황 명시). `SKILL.md`는 500줄 미만으로 유지합니다.
+- **금지 폴더**: `playbooks/` 폴더와 단수 `reference/` 폴더를 사용하지 않습니다.
+- **호출 정책**:
+  - 일반(`conditional`) 스킬: `disable-model-invocation`과 `agents/openai.yaml`을 두지 않습니다.
+  - 명시 호출(`explicit`) 스킬: `disable-model-invocation: true`, `description`의 명시 호출 안내, `agents/openai.yaml`(`allow_implicit_invocation: false`)을 모두 유지합니다.
+- **비공개 로컬 유틸**: `skill-hotfix`처럼 로컬 전용 스킬은 frontmatter `metadata: { internal: true }`로 표시합니다.
+- **공통 문서 순수성**: `backend-engineering` · `frontend-engineering` · `pwa-engineering` · `project-setup`의 공통 `index.md`에는 특정 스택 이름이나 예시 프로젝트 참조를 넣지 않고 스택별 파일(`<stack>.md`)로 분리합니다.
+- **기밀 금지**: 사내 비공개 정보, 시크릿, 로컬 절대 경로를 넣지 않습니다. 공개 오픈소스 예시는 40자리 고정 커밋 주소를 사용합니다.
 
-## 동기화 · 린트 · Eval
+> 디자인 시스템 · 컴포넌트 · UI/UX 기준은 중복해 두지 않고 [haekii-studio/ui](https://github.com/haekii-studio/ui)의 `haekii-ui` 스킬이 단일 원천으로 관리합니다.
+
+## 검증 명령
 
 | 작업 | 명령 |
 | --- | --- |
-| 매니페스트·루트 마켓플레이스 동기화 | `node scripts/market/sync-manifests.mjs` |
-| 정적 린트 · 3계층 단방향 · 순수성 · 링크 · `claude plugin validate` | `node scripts/market/lint.mjs` |
-| 고정 커밋 GitHub 링크 온라인 검사 | `node scripts/market/check-links.mjs` |
-| 로컬 3종 에이전트 동기화 (`sources.json` 지원) | `node scripts/market/sync-local.mjs` (`--local`로 로컬 트리 즉시 반영) |
-| With/Without Ablation Eval | `claude plugin eval .` |
+| 통합 정적 린트 (플랫 `rules/` · 스킬 · 단방향 · 순수성 · 링크 · 앵커) | `node scripts/lint.mjs` |
+| 고정 커밋 GitHub 링크 온라인 검사 | `node scripts/check-links.mjs` |
+| L1 정적 · 링크 · 품질 메타 감사 | `node scripts/audit-l1.mjs` |
+| 문서 품질 점수(1~5) 점검 | `node scripts/quality-audit.mjs` |

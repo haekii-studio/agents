@@ -1,4 +1,4 @@
-# 주간 L1 정적 감사: 마켓 린트 · 고정 커밋 링크 · 품질 점수 메타를 점검해 inbox:audit 이슈 하나로 동기화한다.
+# 주간 L1 정적 감사: 핸드북 린트 · 고정 커밋 링크 · 품질 점수 메타를 점검해 inbox:audit 이슈 하나로 동기화한다.
 # AI를 쓰지 않는다. 이상이 없으면 열린 이슈를 자동 종료한다.
 name: Weekly L1 Static Audit
 on:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   audit-l1:
-    name: Static & Quality Metadata Audit
+    name: Handbook Static & Quality Metadata Audit
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
